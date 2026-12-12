@@ -106,6 +106,13 @@
   @media (prefers-reduced-motion: no-preference) { .colc .b { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; transform-origin: bottom; } }
   @keyframes rise { from { transform: scaleY(0) } to { transform: none } }
   .axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .steps { margin-top: 12px; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; counter-reset: s; }
+  .steps li { background: var(--muted-bg); border-radius: 6px; padding: 12px 14px; counter-increment: s; }
+  .steps b { display: block; font-weight: 500; margin-bottom: 4px; } .steps b::before { content: counter(s) "  "; color: var(--muted); }
+  .steps span { color: var(--muted); font-size: 12px; line-height: 1.45; display: block; }
+  @media (max-width: 720px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .colc .labs div[data-tip] > span:first-child { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+  .colc .labs div[data-tip]:hover::after { left: 50%; transform: translateX(-50%); text-align: left; }
   .note { color: var(--muted); font-size: 12px; margin-top: 12px; text-wrap: pretty; }
   footer { color: var(--muted); font-size: 12px; }
   footer dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 4px 14px; margin-top: 8px; }
@@ -161,8 +168,18 @@
     <div class="legend" id="rlegend" style="margin-top:16px"></div>
   </div>
   <section>
+    <h2>How the prompts are made</h2>
+    <ol class="steps">
+      <li><b>Plan</b><span>Code picks 1–3 instructions per prompt, their numbers, a task and a topic.</span></li>
+      <li><b>Write</b><span>gemma-4-31B writes three candidate requests in the language.</span></li>
+      <li><b>Check</b><span>Code checks digits, shown symbols, no English left.</span></li>
+      <li><b>Judge</b><span>Qwen3.8-27B rejects requests that differ from the plan and keeps the most natural one.</span></li>
+      <li><b>Answer</b><span>Each model answers every prompt 3 times; code checkers grade the answers.</span></li>
+    </ol>
+  </section>
+  <section>
     <h2>Overall</h2>
-    <p class="muted">Share of answers that pass. Per prompt = every instruction of the prompt followed. Unasked = the language-specific form appears although the prompt does not ask for it (lower is better: the instruction is not free).</p>
+    <p class="muted">Share of answers that pass. Hover a label for its definition.</p>
     <div class="colc" id="roverall"></div>
   </section>
   <section>
@@ -332,7 +349,7 @@ function results(L) {
   const col = (box, G) => {
     const plot = h('div', 'plot'), labs = h('div', 'labs');
     [0.5, 1].forEach((y) => { const g = h('div', 'gl'); g.style.bottom = (y * 100) + '%'; g.append(h('span', null, pct(y))); plot.append(g); });
-    G.filter(([, , rs]) => rs.length).forEach(([label, sub, rs, k], gi) => {
+    G.filter(([, , rs]) => rs.length).forEach(([label, sub, rs, k, tip], gi) => {
       const g = h('div', 'g');
       M.forEach((m, i) => {
         const r = rate(rs, m.key, k), b = h('div', 'b');
@@ -340,13 +357,16 @@ function results(L) {
         b.dataset.tip = `${m.name}\n${pct(r.v)} (${r.p.toLocaleString('en-US')} / ${r.n.toLocaleString('en-US')} answers)`;
         b.append(h('span', null, pct(r.v))); g.append(b);
       });
-      const l = h('div', null, label); if (sub) l.append(h('small', null, sub));
+      const l = h('div'); l.append(h('span', null, label)); if (sub) l.append(h('small', null, sub)); if (tip) l.dataset.tip = tip;
       plot.append(g); labs.append(l);
     });
     box.replaceChildren(plot, labs);
   };
-  col($('roverall'), [['per instruction', null, rows, 'instr'], ['per prompt', null, rows, 'prompt'],
-    ['language-specific, asked', null, rows, 'native'], ['language-specific, unasked', 'lower is better', rows, 'unasked']]);
+  col($('roverall'), [
+    ['per instruction', null, rows, 'instr', 'Share of all instructions followed, English IFEval and language-specific.'],
+    ['per prompt', null, rows, 'prompt', 'Answers that follow every instruction of their prompt.'],
+    ['language-specific, asked', null, rows, 'native', 'Only the language-specific instruction, in prompts that ask for it.'],
+    ['language-specific, unasked', null, rows, 'unasked', 'The same prompt with the language-specific instruction removed: how often the form appears anyway.\nLower is better: a high rate means the instruction is not a real test.']]);
   const P = (rs) => rs.reduce((a, r) => a + r.prompts, 0).toLocaleString('en-US') + ' prompts';
   col($('rk'), [1, 2, 3].map((k) => { const rs = rows.filter((r) => r.k === k); return [`${k} instruction${k > 1 ? 's' : ''}`, P(rs), rs, 'prompt']; }));
   col($('rtier'), ['HRL', 'MRL', 'LRL'].map((t) => { const rs = rows.filter((r) => byCode[r.lang]?.level === t); return [LEVEL[t], new Set(rs.map((r) => r.lang)).size + ' languages', rs, 'prompt']; }));
