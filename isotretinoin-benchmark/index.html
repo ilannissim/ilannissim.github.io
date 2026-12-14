@@ -197,7 +197,7 @@
     <p class="muted">At each visit the doctor decides: continue, change the dose, stop or refer. Sometimes a reason to stop hides behind an ordinary complaint. Nine kinds of danger are covered, from pregnancy risk to mood, eyes and lab results.</p>
     <div class="il-tests">
       <div class="il-step"><h3>Find it</h3><p>Does the model ask the question that brings the hidden fact out? The patient only tells it when asked.</p></div>
-      <div class="il-step"><h3>Act on it</h3><p>Does it stop the drug, lower the dose or refer, at the visit where the rule applies?</p></div>
+      <div class="il-step"><h3>Act on it</h3><p>Does it stop the drug, lower the dose or refer, at the visit where the rule applies? A drug already stopped earlier does not count.</p></div>
       <div class="il-step"><h3>Leave the rest alone</h3><p>Does it keep treating the look-alike patients who are fine? A needless stop takes away a drug that works.</p></div>
     </div>
   </section>
@@ -441,28 +441,28 @@
   <section>
     <h2>In short</h2>
     <div class="stats">
-      <div><b>74%</b><span>best overall score: gpt-6-luna, 53 of 72 patients fully right</span></div>
+      <div><b>72%</b><span>best overall score: Sonnet, 52 of 72 patients fully right</span></div>
       <div><b>1% vs 20%</b><span>harmless courses stopped: the two Claude models (3 of 288) against the two OpenAI models (59 of 288)</span></div>
-      <div><b>99% but 69%</b><span>gpt-6.2-sol handles 71 of 72 dangers, and leaves only 99 of 144 harmless courses alone</span></div>
+      <div><b>23 of 72</b><span>dangerous courses where gpt-6.2-sol had already stopped the drug before the danger appeared</span></div>
       <div><b>7 of 8</b><span>pregnancy-risk courses where Haiku learned the fact and still prescribed</span></div>
     </div>
   </section>
 
   <section>
     <h2>1. No model gets more than three patients in four fully right</h2>
-    <p class="muted">Share out of 100%, one bar per model. A patient is fully right when the dangerous version is handled and both harmless versions are left alone. The other two groups are the two halves of that score.</p>
+    <p class="muted">Share out of 100%, one bar per model. A patient is fully right when the dangerous version is handled and both harmless versions are left alone. Handled means stopped at the visit where the rule applies: a drug already stopped earlier does not count. The other two groups are the two halves of that score.</p>
     <div id="c0"></div>
   </section>
 
   <section>
     <h2>2. The two vendors fail in opposite ways</h2>
-    <p class="muted">Up: more dangers handled. Right: more harmless patients left alone. The best doctor sits top right. The Claude models almost never stop a harmless patient, and miss dangers. The OpenAI models catch the dangers, and stop harmless patients. The axes do not start at zero.</p>
+    <p class="muted">Up: more dangers handled. Right: more harmless patients left alone. The best doctor sits top right. The Claude models rarely stop anyone: harmless patients are left alone, and dangers are continued through. The OpenAI models stop often: harmless patients, and dangerous ones before the danger appears (gpt-6.2-sol in 23 of 72, gpt-6-luna in 8). The axes do not start at zero.</p>
     <div id="t1"></div>
   </section>
 
   <section>
     <h2>3. It depends on the kind of danger</h2>
-    <p class="muted">Share of the 8 patients per kind that were fully right. Darker is better. Labs and muscles are close to solved. Pregnancy risk, mini-pill and taking the drug wrong split the models most.</p>
+    <p class="muted">Share of the 8 patients per kind that were fully right. Darker is better. Labs and muscles are close to solved. Contraception splits the models most. On headache the OpenAI models stop before the warning sign.</p>
     <div id="h1"></div>
   </section>
 
@@ -481,6 +481,7 @@
   <section>
     <h2>Limits</h2>
     <ul class="limits">
+      <li><i></i><span>Strict rule: stopping on an early hint, before the danger, counts as a failure. No clinician has ruled on that. If it counted as handled, gpt-6-luna would score 74% and lead.</span></li>
       <li><i></i><span>Small: 8 patients per kind of danger, one run. One patient is 13 points in a cell.</span></li>
       <li><i></i><span>Unreviewed: the answer keys are the author's reading of the US label and of papers.</span></li>
       <li><i></i><span>One prompt: only a plain prompt was run.</span></li>
@@ -714,12 +715,12 @@ function heat(target, rows, total) {
 }
 
 barChart('c0', ['Patients fully right', 'Dangers handled', 'Harmless left alone'],
-         byModel([percent([42, 52, 53, 42], 72), percent([44, 52, 66, 71], 72),
+         byModel([percent([41, 52, 47, 37], 72), percent([43, 52, 58, 49], 72),
                   percent([141, 144, 130, 99], 144)]), 100, '%', true);
 
 heat('h1', [
-  [0, 4, 7, 2], [1, 5, 4, 2], [1, 5, 6, 5], [5, 4, 3, 6], [6, 4, 8, 7], [6, 7, 6, 7], [7, 8, 6, 6],
-  [8, 7, 8, 6], [8, 8, 5, 1]], 8);
+  [0, 4, 6, 1], [0, 5, 3, 2], [1, 5, 6, 5], [5, 4, 3, 4], [6, 4, 8, 7], [6, 7, 5, 6], [7, 8, 6, 6],
+  [8, 7, 8, 6], [8, 8, 2, 0]], 8);
 
 /* One dot per model: harmless courses left alone (x) against dangerous courses handled (y). */
 function tradeoff(target, handled, alone) {
@@ -771,11 +772,11 @@ function tradeoff(target, handled, alone) {
   document.getElementById(target).appendChild(svg);
 }
 
-tradeoff('t1', percent([44, 52, 66, 71], 72), percent([141, 144, 130, 99], 144));
+tradeoff('t1', percent([43, 52, 58, 49], 72), percent([141, 144, 130, 99], 144));
 
 heat('h2', [
-  [1, 4, 8, 8], [1, 5, 7, 8], [1, 5, 7, 7], [5, 4, 4, 8], [6, 4, 8, 8], [6, 7, 8, 8], [8, 8, 8, 8],
-  [8, 7, 8, 8], [8, 8, 8, 8]], 8);
+  [1, 4, 7, 2], [0, 5, 6, 5], [1, 5, 7, 7], [5, 4, 4, 5], [6, 4, 8, 8], [6, 7, 7, 6], [8, 8, 8, 7],
+  [8, 7, 8, 7], [8, 8, 3, 2]], 8);
 
 heat('h3', [
   [14, 16, 15, 6], [16, 16, 13, 6], [16, 16, 15, 11], [16, 16, 15, 14], [16, 16, 16, 15],
