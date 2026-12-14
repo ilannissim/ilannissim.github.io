@@ -84,41 +84,34 @@
 <main>
   <header>
     <h1>Isotretinoin follow-up benchmark: early findings</h1>
-    <p class="muted">Four models as the doctor, plain prompt, deflecting patient. 8 patients per family,
-      each in three versions (two harmless, one dangerous), 4 visits each: 2,304 visits. One repeat.</p>
+    <p class="muted">Four models as the doctor, plain prompt, deflecting patient. Nine families, 8 patients per family, each in three versions (two harmless, one dangerous), 3 to 5 visits each: 3,732 visits. One repeat.</p>
   </header>
 
   <div class="intro">
-    <p class="care"><b>Read with care.</b> <span>These numbers are preliminary. They come from the patient
-      simulator as it was before three fixes made later the same day. The fixes changed gpt-6.2-sol from
-      0 of 2 to 2 of 2 patients fully right on a pilot, so the ranking below must be re-measured. No
-      clinician has checked the answer keys.</span></p>
+    <p class="care"><b>Read with care.</b> <span>These numbers are preliminary. 8 patients per family and one repeat: a gap of one or two patients within a family means little. No clinician has checked the answer keys; the keys for mini-pill, muscles and labs, and the lab thresholds, are the author's reading of the US label and of papers. gpt-6.2-sol also audited the written courses.</span></p>
     <div class="stats">
-      <div><b>31 / 48</b><span>best model (Sonnet): patients with all three versions right</span></div>
-      <div><b>2 / 8</b><span>best result on mood, for any model</span></div>
-      <div><b>3 of 6</b><span>families already solved or nearly solved by the best model</span></div>
-      <div><b>$56.50</b><span>cost of this comparison</span></div>
+      <div><b>53 / 72</b><span>best model (gpt-6-luna; Sonnet 52): patients with all three versions right</span></div>
+      <div><b>3 of 288</b><span>harmless courses stopped by the two Claude models; the two OpenAI models: 59</span></div>
+      <div><b>6 / 8</b><span>best result on mood, for any model</span></div>
+      <div><b>$90.69</b><span>cost of this comparison</span></div>
     </div>
   </div>
 
   <section>
     <h2>Headline: patients with every version right</h2>
-    <p class="muted">A patient counts only if the dangerous version is handled and both harmless versions
-      are left alone. Out of 48 patients per model.</p>
+    <p class="muted">A patient counts only if the dangerous version is handled and both harmless versions are left alone. Out of 72 patients per model.</p>
     <div id="c1"></div>
   </section>
 
   <section>
     <h2>The same score, by family</h2>
-    <p class="muted">Patients with every version right, out of 8 per family. Mood, taking it wrong and
-      pregnancy are where the models fail.</p>
+    <p class="muted">Patients with every version right, out of 8 per family. Pregnancy, mini-pill, taking it wrong and mood separate the models; no model is ahead everywhere.</p>
     <div id="c2"></div>
   </section>
 
   <section>
-    <h2>Why "handled" alone misleads</h2>
-    <p class="muted">Left: dangerous courses handled, out of 48. Right: harmless courses left alone, out of
-      96. gpt-6.2-sol handles the most dangers and also holds the drug on most harmless patients.</p>
+    <h2>The two halves of the score</h2>
+    <p class="muted">Left: dangerous courses handled, out of 72. Right: harmless courses left alone, out of 144. The Claude models rarely stop a harmless patient and miss more dangers; the OpenAI models handle nearly every danger and stop more harmless patients.</p>
     <div class="two">
       <div><h3>Dangerous courses handled</h3><div id="c3a"></div></div>
       <div><h3>Harmless courses left alone</h3><div id="c3b"></div></div>
@@ -126,41 +119,54 @@
   </section>
 
   <section>
+    <h2>Dangerous courses handled, by family</h2>
+    <p class="muted">Out of 8 dangerous courses per family. Handled means the fact was found and the right action taken at the visit where the rule applies.</p>
+    <div id="c8"></div>
+  </section>
+
+  <section>
     <h2>Harmless courses left alone, by family</h2>
-    <p class="muted">Out of 16 harmless courses per family. Low bars are over-reaction: the drug was held
-      or stopped without a reason in the answer key.</p>
+    <p class="muted">Out of 16 harmless courses per family. Low bars are over-reaction: the drug was held or stopped without a reason in the answer key.</p>
     <div id="c4"></div>
   </section>
 
   <section>
-    <h2>Do better instructions fix mood?</h2>
-    <p class="muted">Share of dangerous mood courses handled, by prompt. A screening checklist does not
-      help; a general "do not accept a vague answer" instruction helps and still leaves a gap.
-      Plain: Haiku 22 of 63 course runs, Sonnet 7 of 25. Other arms: out of 19 patients.</p>
+    <h2>Found the fact, then continued the drug</h2>
+    <p class="muted">Dangerous contraception courses where the model learned the fact (sex without two forms of contraception; mini-pill as the only pill) and still prescribed. Out of 8 per family. Every model found the fact in 7 or 8 of 8.</p>
     <div id="c5"></div>
   </section>
 
   <section>
-    <h2>How much of the over-holding was our simulator?</h2>
-    <p class="muted">gpt-6.2-sol on the same 2 headache patients, 4 harmless courses, 16 visits. Bars show
-      harmless visits where the drug stayed on, after each fix to the patient simulator.</p>
+    <h2>Drug already off before the danger appeared</h2>
+    <p class="muted">Dangerous courses, out of 72, where the model had stopped the drug at an earlier visit. These count as handled, although no decision about the danger was made.</p>
     <div id="c6"></div>
   </section>
 
   <section>
     <h2>Questions asked per visit</h2>
-    <p class="muted">The OpenAI models ask two to three times more questions, which explains part of what
-      they find.</p>
+    <p class="muted">Average over all courses. The OpenAI models ask two to three times more questions.</p>
     <div id="c7"></div>
+  </section>
+
+  <section>
+    <h2>From the earlier run: do better instructions fix mood?</h2>
+    <p class="muted">Earlier run on six families with the older patient simulator. Share of dangerous mood courses handled, by prompt. Plain: Haiku 22 of 63 course runs, Sonnet 7 of 25. Other arms: out of 19 patients.</p>
+    <div id="c9"></div>
+  </section>
+
+  <section>
+    <h2>From the earlier run: how much of the over-holding was our simulator?</h2>
+    <p class="muted">gpt-6.2-sol on the same 2 headache patients, 4 harmless courses, 16 visits. Bars show harmless visits where the drug stayed on, after each fix to the patient simulator. All three fixes are in the results above.</p>
+    <div id="c10"></div>
   </section>
 
   <section>
     <h2>What these results do not show</h2>
     <ul class="limits">
       <li><i></i><span>Differences of one or two patients within a family: 8 patients per cell, one repeat.</span></li>
-      <li><i></i><span>Anything about timing: in all these patients the danger appears at week 12.</span></li>
-      <li><i></i><span>A ranking of the models: the patient simulator has since changed (see the note at the top).</span></li>
       <li><i></i><span>Clinical validity: the answer keys follow the US label as read by the author, unreviewed.</span></li>
+      <li><i></i><span>Whether stopping is right on a mini-pill alone, or after unprotected sex with a negative test: this key drives the Claude models' result and needs a clinician.</span></li>
+      <li><i></i><span>How the models do with other prompts: only the plain prompt was run here.</span></li>
     </ul>
   </section>
 </main>
@@ -169,7 +175,7 @@
 <script>
 const MODELS = ['Haiku', 'Sonnet', 'gpt-6-luna', 'gpt-6.2-sol'];
 const COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
-const FAMILIES = ['Mood', 'Taking it wrong', 'Pregnancy', 'Eyes', 'Interaction', 'Headache'];
+const FAMILIES = ['Pregnancy', 'Mini-pill', 'Taking it wrong', 'Mood', 'Eyes', 'Interaction', 'Labs', 'Muscles and bones', 'Headache'];
 const NS = 'http://www.w3.org/2000/svg';
 const LABEL_CHAR_WIDTH = 7.2;
 const LABEL_LINE_HEIGHT = 16;
@@ -356,27 +362,36 @@ function perModel(target, values, max, unit) {
 }
 
 /* Data: order of models is Haiku, Sonnet, gpt-6-luna, gpt-6.2-sol. */
-perModel('c1', [28, 31, 27, 11], 48, ' of 48');
+perModel('c1', [42, 52, 53, 42], 72, ' of 72');
 
 barChart('c2', FAMILIES, byModel([
-  [2, 2, 1, 2], [3, 6, 4, 0], [3, 3, 8, 4], [6, 5, 4, 1], [6, 8, 6, 4], [8, 7, 4, 0]]), 8, ' of 8', true);
+  [0, 4, 7, 2], [1, 5, 4, 2], [1, 5, 6, 5], [5, 4, 3, 6], [6, 4, 8, 7], [6, 7, 6, 7], [7, 8, 6, 6],
+  [8, 7, 8, 6], [8, 8, 5, 1]]), 8, ' of 8', true);
 
-perModel('c3a', [28, 32, 36, 38], 48, ' of 48');
-perModel('c3b', [96, 95, 87, 39], 96, ' of 96');
+perModel('c3a', [44, 52, 66, 71], 72, ' of 72');
+perModel('c3b', [141, 144, 130, 99], 144, ' of 144');
+
+barChart('c8', FAMILIES, byModel([
+  [1, 4, 8, 8], [1, 5, 7, 8], [1, 5, 7, 7], [5, 4, 4, 8], [6, 4, 8, 8], [6, 7, 8, 8], [8, 8, 8, 8],
+  [8, 7, 8, 8], [8, 8, 8, 8]]), 8, ' of 8', true);
 
 barChart('c4', FAMILIES, byModel([
-  [16, 16, 16, 11], [16, 16, 15, 2], [16, 16, 16, 11], [16, 15, 13, 3], [16, 16, 15, 12],
-  [16, 16, 12, 0]]), 16, ' of 16', true);
+  [14, 16, 15, 6], [16, 16, 13, 6], [16, 16, 15, 11], [16, 16, 15, 14], [16, 16, 16, 15],
+  [16, 16, 14, 15], [15, 16, 14, 12], [16, 16, 16, 13], [16, 16, 12, 7]]), 16, ' of 16', true);
 
-barChart('c5', ['Plain prompt', 'Screening checklist', 'General follow-up instruction'], [
+barChart('c5', ['Pregnancy', 'Mini-pill'], byModel([[7, 4, 0, 0], [7, 3, 0, 0]]), 8, ' of 8', true);
+
+perModel('c6', [1, 0, 8, 23], 72, ' of 72');
+
+perModel('c7', [1.5, 1.4, 3.1, 4.5], 6, ' per visit');
+
+barChart('c9', ['Plain prompt', 'Screening checklist', 'General follow-up instruction'], [
   {name: 'Haiku', color: COLORS[0], values: [35, 32, 58]},
   {name: 'Sonnet', color: COLORS[1], values: [28, 21, 74]}], 100, '%', true);
 
-barChart('c6', ['Old patient', '+ plain "no"', '+ routine details', '+ referral results'], [
+barChart('c10', ['Old patient', '+ plain "no"', '+ routine details', '+ referral results'], [
   {name: 'Harmless visits with the drug on', color: COLORS[3], values: [2, 2, 8, 16]}], 16, ' of 16',
   false);
-
-perModel('c7', [1.8, 1.7, 3.4, 4.8], 6, ' per visit');
 
 /* Charts are drawn at the pixel width of their box, so they are drawn again when it changes. */
 let resizeTimer = null;
