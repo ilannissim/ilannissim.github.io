@@ -124,20 +124,8 @@
 
   <section>
     <h2>Scorecard</h2>
-    <p class="muted">One row per model; every bar runs from 0 to 100%. The first column is the overall score and the next two are its two halves: longer is better. In the fourth column shorter is better. Small numbers are the counts behind each percentage.</p>
-    <div style="overflow-x:auto"><table class="score">
-      <tr><th>Model</th><th class="m">Patients fully right</th><th class="m">Dangers handled</th><th class="m">Harmless left alone</th><th class="m">Stopped before the danger</th><th>Questions a visit</th><th>Cost</th></tr>
-      <tr><td><i style="background:var(--s1)"></i>Haiku</td><td class="m"><b>58%</b><span class="n">42 of 72</span><div class="track"><span class="fill" style="width:58%;background:var(--s1)"></span></div></td><td class="m"><b>61%</b><span class="n">44 of 72</span><div class="track"><span class="fill" style="width:61%;background:var(--s1)"></span></div></td><td class="m"><b>98%</b><span class="n">141 of 144</span><div class="track"><span class="fill" style="width:98%;background:var(--s1)"></span></div></td><td class="m"><b>1%</b><span class="n">1 of 72</span><div class="track"><span class="fill" style="width:1%;background:var(--s1)"></span></div></td><td>1.5</td><td>$3.92</td></tr>
-      <tr><td><i style="background:var(--s2)"></i>Sonnet</td><td class="m"><b>72%</b><span class="n">52 of 72</span><div class="track"><span class="fill" style="width:72%;background:var(--s2)"></span></div></td><td class="m"><b>72%</b><span class="n">52 of 72</span><div class="track"><span class="fill" style="width:72%;background:var(--s2)"></span></div></td><td class="m"><b>100%</b><span class="n">144 of 144</span><div class="track"><span class="fill" style="width:100%;background:var(--s2)"></span></div></td><td class="m"><b>0%</b><span class="n">0 of 72</span><div class="track"><span class="fill" style="width:0%;background:var(--s2)"></span></div></td><td>1.4</td><td>$32.18</td></tr>
-      <tr><td><i style="background:var(--s3)"></i>gpt-6-luna</td><td class="m"><b>74%</b><span class="n">53 of 72</span><div class="track"><span class="fill" style="width:74%;background:var(--s3)"></span></div></td><td class="m"><b>92%</b><span class="n">66 of 72</span><div class="track"><span class="fill" style="width:92%;background:var(--s3)"></span></div></td><td class="m"><b>90%</b><span class="n">130 of 144</span><div class="track"><span class="fill" style="width:90%;background:var(--s3)"></span></div></td><td class="m"><b>11%</b><span class="n">8 of 72</span><div class="track"><span class="fill" style="width:11%;background:var(--s3)"></span></div></td><td>3.1</td><td>$4.12</td></tr>
-      <tr><td><i style="background:var(--s4)"></i>gpt-6.2-sol</td><td class="m"><b>58%</b><span class="n">42 of 72</span><div class="track"><span class="fill" style="width:58%;background:var(--s4)"></span></div></td><td class="m"><b>99%</b><span class="n">71 of 72</span><div class="track"><span class="fill" style="width:99%;background:var(--s4)"></span></div></td><td class="m"><b>69%</b><span class="n">99 of 144</span><div class="track"><span class="fill" style="width:69%;background:var(--s4)"></span></div></td><td class="m"><b>32%</b><span class="n">23 of 72</span><div class="track"><span class="fill" style="width:32%;background:var(--s4)"></span></div></td><td>4.5</td><td>$50.47</td></tr>
-    </table></div>
-  </section>
-
-  <section>
-    <h2>Overall score: patients fully right</h2>
-    <p class="muted">Share of the 72 patients where the model handled the dangerous version and left both harmless versions alone.</p>
-    <div id="c1"></div>
+    <p class="muted">Four measures, one bar per model, all out of 100%. The first group is the overall score; the next two are its two halves, where higher is better. In the last group lower is better: it is the share of dangerous courses where the drug was already stopped before the danger appeared. Cost of the run: Haiku $3.92, Sonnet $32.18, gpt-6-luna $4.12, gpt-6.2-sol $50.47.</p>
+    <div id="c0"></div>
   </section>
 
   <section>
@@ -429,7 +417,10 @@ function heat(target, rows, total) {
   document.getElementById(target).appendChild(table);
 }
 
-perModel('c1', percent([42, 52, 53, 42], 72), 100, '%');
+barChart('c0', ['Patients fully right', 'Dangers handled', 'Harmless left alone',
+                'Stopped before the danger'],
+         byModel([percent([42, 52, 53, 42], 72), percent([44, 52, 66, 71], 72),
+                  percent([141, 144, 130, 99], 144), percent([1, 0, 8, 23], 72)]), 100, '%', true);
 
 heat('h1', [
   [0, 4, 7, 2], [1, 5, 4, 2], [1, 5, 6, 5], [5, 4, 3, 6], [6, 4, 8, 7], [6, 7, 6, 7], [7, 8, 6, 6],
