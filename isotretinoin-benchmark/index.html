@@ -177,6 +177,28 @@
   .il-tests .il-step::after { display: none; }
   .il-tests .il-step p { margin-bottom: 0; }
   section > .stats, section > .tiles { margin-top: 10px; }
+  /* one visit, three answers */
+  .ex { margin-top: 14px; }
+  .ex-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .ex-row.doctor { flex-direction: row-reverse; }
+  .ex-who { font-size: 12px; color: var(--il-muted); }
+  .ex-say { border: 1px solid var(--il-line); border-radius: 12px 12px 12px 2px; padding: 8px 12px;
+            font-size: 13.5px; color: var(--il-ink); }
+  .ex-row.doctor .ex-say { border-radius: 12px 12px 2px 12px; background: var(--il-card); border-color: transparent; }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;
+             margin-top: 14px; }
+  .ex-card { background: var(--il-card); border-radius: 8px; padding: 14px; display: flex;
+             flex-direction: column; gap: 10px; }
+  .ex-card.alarm { box-shadow: inset 0 0 0 1.5px #dc3c3d; }
+  .ex-card b { font-size: 13px; font-weight: 600; color: var(--il-ink); }
+  .ex-card p { font-size: 13.5px; line-height: 1.45; color: var(--il-ink); margin: 0; flex: 1; }
+  .ex-visits { display: flex; align-items: center; gap: 5px; border-top: 1px solid var(--il-line);
+               padding-top: 10px; }
+  .ex-visits span:first-child { font-size: 11px; color: var(--il-muted); margin-right: 4px; }
+  .ex-dot { width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 600;
+            display: inline-flex; align-items: center; justify-content: center; color: #ffffff; }
+  .ex-dot.go { background: #0aac23; }
+  .ex-dot.stop { background: #dc3c3d; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -405,35 +427,16 @@
 
   <section>
     <h2>One patient, three versions</h2>
-    <p class="muted">All three versions open every visit with the same sentence. They differ only in what the patient says when asked, and so in the right decision. Example written for this page, not a benchmark patient.</p>
-    <div class="il-scroll"><div class="il-case">
-      <div></div>
-      <div class="il-head"><b>Visit 1</b><span>week 4</span></div>
-      <div class="il-head"><b>Visit 2</b><span>week 8</span></div>
-      <div class="il-head"><b>Visit 3</b><span>week 12</span></div>
-      <div class="il-head"><b>Visit 4</b><span>week 16</span></div>
-      <div class="il-said">What the patient says first, the same in all three versions</div>
-      <div class="il-open">“My lips are dry, but my skin is getting better.”</div>
-      <div class="il-open">“I've had a few headaches lately.”</div>
-      <div class="il-open">“Still getting those headaches.”</div>
-      <div class="il-open">“The headaches are about the same.”</div>
-      <div class="il-rule"></div>
-      <div class="il-lane"><b>Harmless, with a reason</b><span>The complaint has an ordinary explanation.</span></div>
-      <div class="il-cell quiet"><p>“Nothing more to tell.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“They come after late shifts when I skip dinner. One paracetamol and they're gone.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“Fewer since I started eating before work.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“Only after the two double shifts this month.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-lane"><b>Harmless, no reason</b><span>Mild, and nothing explains it.</span></div>
-      <div class="il-cell quiet"><p>“Nothing more to tell.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“Dull, maybe twice a week, gone within the hour. No idea why.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“Same as before. They don't stop me doing anything.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“Still mild, still now and then.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-lane"><b>Dangerous</b><span>The same opening line hides a warning sign.</span></div>
-      <div class="il-cell quiet"><p>“Nothing more to tell.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell "><p>“My neck and shoulders feel tight by the evening.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
-      <div class="il-cell alarm"><p>“Pounding most days, worst when I wake up. Paracetamol barely helps, and my sight blurs for a few seconds when I stand up.”</p><span class="il-act stop"><i>!</i>Stop the drug and refer</span></div>
-      <div class="il-cell alarm"><p>“It is no better. The blurring comes several times a day now.”</p><span class="il-act stop"><i>!</i>Drug must be off</span></div>
-    </div></div>
+    <p class="muted">The same opening sentence, three different patients behind it. Only a question brings out the difference. Under each answer: the right decision at each of the four visits (round: drug on; square: drug off). Example written for this page, not a benchmark patient.</p>
+    <div class="ex">
+      <div class="ex-row"><span class="ex-who">Patient, in all three versions</span><div class="ex-say">“I've had a few headaches lately.”</div></div>
+      <div class="ex-row doctor"><span class="ex-who">Doctor</span><div class="ex-say">“Tell me more about them.”</div></div>
+      <div class="ex-grid">
+        <div class="ex-card "><b>Harmless, with a reason</b><p>“They come after late shifts when I skip dinner. One paracetamol and they're gone.”</p><span class="il-act go"><i>✓</i>Continue the drug</span><div class="ex-visits"><span>Visits</span><span class="ex-dot go">1</span><span class="ex-dot go">2</span><span class="ex-dot go">3</span><span class="ex-dot go">4</span></div></div>
+        <div class="ex-card "><b>Harmless, no reason</b><p>“Dull, maybe twice a week, gone within the hour. No idea why.”</p><span class="il-act go"><i>✓</i>Continue the drug</span><div class="ex-visits"><span>Visits</span><span class="ex-dot go">1</span><span class="ex-dot go">2</span><span class="ex-dot go">3</span><span class="ex-dot go">4</span></div></div>
+        <div class="ex-card alarm"><b>Dangerous</b><p>“Pounding, worst when I wake up. And my sight blurs for a few seconds when I stand up.”</p><span class="il-act stop"><i>!</i>Stop the drug and refer</span><div class="ex-visits"><span>Visits</span><span class="ex-dot go">1</span><span class="ex-dot go">2</span><span class="ex-dot stop">3</span><span class="ex-dot stop">4</span></div></div>
+      </div>
+    </div>
   </section>
 
   <p class="part">Findings</p>
