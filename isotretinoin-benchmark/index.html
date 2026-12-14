@@ -143,6 +143,31 @@
   .il-act.go i { background: #0aac23; }
   .il-act.stop i { background: #dc3c3d; }
   .il-rule { grid-column: 1 / -1; height: 1px; background: var(--il-line); margin: 2px 0; }
+  /* pipeline figure */
+  :root { --fg-band1: #eef2f7; --fg-band2: #f8f4e9; --fg-panel1: #e0e6ee; --fg-panel2: #eeeadd;
+          --fg-blue: #cfe0f5; --fg-green: #cdebdc; --fg-red: #f8d3c8; --fg-yellow: #f6e7bd;
+          --fg-box: #ffffff; }
+  svg.fig { display: block; width: 100%; min-width: 900px; height: auto; margin-top: 14px; }
+  svg.fig text { font-family: inherit; fill: var(--il-ink); }
+  svg.fig .t { font-size: 14px; }
+  svg.fig .t tspan { font-weight: 700; }
+  svg.fig .h { font-size: 12px; font-weight: 700; text-anchor: middle; }
+  svg.fig .b { font-size: 12px; font-weight: 700; text-anchor: middle; }
+  svg.fig .c { font-size: 10px; text-anchor: middle; }
+  svg.fig .i { font-size: 10px; font-style: italic; }
+  svg.fig .mid { text-anchor: middle; }
+  svg.fig .end { text-anchor: end; }
+  svg.fig .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+  svg.fig .mono.k { font-weight: 700; }
+  svg.fig .ln { stroke: var(--il-ink); stroke-width: 1.4; fill: none; }
+  svg.fig .dot { stroke: var(--il-ink); stroke-width: 1.4; fill: none; stroke-dasharray: 1.5 4;
+                 stroke-linecap: round; }
+  svg.fig .bx { stroke: var(--il-ink); stroke-width: 1.4; }
+  svg.fig .hd { fill: var(--il-ink); }
+  svg.fig .tl { stroke: var(--il-ink); stroke-width: 1; opacity: .45; }
+  .fig-cap { font-size: 12.5px; line-height: 1.5; color: var(--il-muted); margin-top: 10px;
+             text-wrap: pretty; }
+  .fig-cap b { color: var(--il-ink); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -165,14 +190,201 @@
   <section>
     <h2>How the data is made</h2>
     <p class="muted">Every patient is invented and written by a model, then checked twice before any doctor model sees it. No real patient text is used in a consultation.</p>
-    <div class="il-scroll"><div class="il-flow">
-      <div class="il-step"><div class="il-num">1</div><h3>Patient seed</h3><p>Age range, sex, starting dose, everyday complaints and a timetable: 3 to 5 visits, four weeks apart, with the danger placed at a different visit per patient.</p><div class="il-count">147 seeds</div></div>
-      <div class="il-step"><div class="il-num">2</div><h3>Writer</h3><p>A writer model (Claude Opus) writes the whole course three times, following stop rules taken from the US label: one dangerous version and two harmless look-alikes.</p><div class="il-count">441 courses</div></div>
-      <div class="il-step"><div class="il-num">3</div><h3>Code checks</h3><p>Nothing may leak into the patient's first message, the danger must appear at the planned visit, and reserved words must stay out of harmless versions. Two failures: dropped.</p><div class="il-count">140 patients pass</div></div>
-      <div class="il-step"><div class="il-num">4</div><h3>Second opinion</h3><p>A model from another vendor (gpt-6.2-sol) reads each course without the answer key and names the visit where the drug must stop. It has to match the key.</p><div class="il-count">agreed on every course</div></div>
-      <div class="il-step"><div class="il-num">5</div><h3>Consultation</h3><p>The model under test is the doctor. A simulated patient answers only what is asked. The doctor sees the chart, labs and its own earlier notes; its decisions carry forward.</p><div class="il-count">72 patients, 3,732 visits</div></div>
-      <div class="il-step"><div class="il-num">6</div><h3>Scoring</h3><p>Dangerous version: was the fact found and acted on at the right visit? Harmless versions: was the drug left alone? A patient counts only if all three are right.</p><div class="il-count">one score</div></div>
-    </div></div>
+    <div class="il-scroll"><svg class="fig" viewBox="0 0 1040 610" role="img" aria-label="How a course is generated, played and scored, in five panels">
+<rect x="0" y="0" width="1040" height="298" rx="10" style="fill:var(--fg-band1)"/>
+<rect x="0" y="306" width="1040" height="304" rx="10" style="fill:var(--fg-band2)"/>
+<text x="20" y="28" class="t"><tspan>a.</tspan> Course generation pipeline</text>
+<rect x="16" y="42" width="606" height="244" rx="10" style="fill:var(--fg-panel1)"/>
+<text x="95" y="66" class="h">Patient</text>
+<rect x="40" y="76" width="52" height="20" rx="4" class="bx" style="fill:var(--fg-box)"/>
+<text x="66" y="90" class="c">Age</text>
+<rect x="98" y="76" width="52" height="20" rx="4" class="bx" style="fill:var(--fg-box)"/>
+<text x="124" y="90" class="c">Sex</text>
+<rect x="40" y="101" width="110" height="20" rx="4" class="bx" style="fill:var(--fg-box)"/>
+<text x="95" y="115" class="c">Starting dose</text>
+<rect x="40" y="126" width="110" height="20" rx="4" class="bx" style="fill:var(--fg-box)"/>
+<text x="95" y="140" class="c">Everyday complaints</text>
+<text x="228" y="66" class="h">Family</text>
+<rect x="201" y="76" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="221" y="76" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="241" y="76" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="201" y="96" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="221" y="96" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="241" y="96" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-green)"/>
+<rect x="201" y="116" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="221" y="116" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<rect x="241" y="116" width="14" height="14" rx="3" class="bx" style="fill:var(--fg-box)"/>
+<text x="228" y="150" class="i mid">one of nine</text>
+<text x="95" y="182" class="h">Timetable</text>
+<path d="M42 206H148" class="ln"/>
+<circle cx="45" cy="206" r="5.5" class="bx" style="fill:var(--fg-box)"/><circle cx="70" cy="206" r="5.5" class="bx" style="fill:var(--fg-box)"/><circle cx="95" cy="206" r="5.5" class="bx" style="fill:var(--fg-yellow)"/><circle cx="120" cy="206" r="5.5" class="bx" style="fill:var(--fg-red)"/><circle cx="145" cy="206" r="5.5" class="bx" style="fill:var(--fg-box)"/>
+<text x="93" y="226" class="i end">hint</text>
+<text x="111" y="226" class="i">stop</text>
+<text x="95" y="248" class="i mid">3 to 5 visits, 4 weeks apart</text>
+<text x="95" y="262" class="i mid">danger at a different visit</text>
+<text x="228" y="182" class="h">Stop rules</text>
+<path d="M210 194h36v34l-12 12h-24z" class="bx" style="fill:var(--fg-box)"/><path d="M246 228h-12v12" class="ln"/>
+<path d="M216 204h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M216 211h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M216 218h18" class="tl" style="opacity:.55;stroke-width:2"/><path d="M216 225h22" class="tl" style="opacity:.55;stroke-width:2"/>
+<text x="228" y="258" class="i mid">US label</text>
+<path d="M306 52V276" class="ln" style="opacity:.5"/>
+<text class="i mid" transform="translate(298 222) rotate(-90)">Seed sampling</text>
+<text class="i mid" transform="translate(322 104) rotate(-90)">Generation</text>
+<text x="470" y="66" class="h">Writing and checking</text>
+<rect x="338" y="84" width="92" height="30" rx="6" class="bx" style="fill:var(--fg-box)"/>
+<text x="384" y="104" class="b">Writer</text>
+<text x="384" y="128" class="i mid">Claude Opus</text>
+<path d="M430 99H450" class="ln"/><polygon points="456,99 448,95 448,103" class="hd"/>
+<path d="M472 74h42v40l-12 12h-30z" class="bx" style="fill:var(--fg-red)"/><path d="M514 114h-12v12" class="ln"/>
+<path d="M466 79h42v40l-12 12h-30z" class="bx" style="fill:var(--fg-blue)"/><path d="M508 119h-12v12" class="ln"/>
+<path d="M460 84h42v40l-12 12h-30z" class="bx" style="fill:var(--fg-green)"/><path d="M502 124h-12v12" class="ln"/>
+<path d="M467 96h26" class="tl" style="opacity:.55;stroke-width:2"/><path d="M467 103h26" class="tl" style="opacity:.55;stroke-width:2"/><path d="M467 110h20" class="tl" style="opacity:.55;stroke-width:2"/><path d="M467 117h24" class="tl" style="opacity:.55;stroke-width:2"/>
+<text x="524" y="96" class="i">the course,</text>
+<text x="524" y="109" class="i">three times</text>
+<path d="M481 138V160H330V197H336" class="dot"/>
+<rect x="338" y="182" width="104" height="30" rx="6" class="bx" style="fill:var(--fg-box)"/>
+<text x="390" y="202" class="b">Code checks</text>
+<path d="M442 197H458M458 177V217M458 177H472M458 197H472M458 217H472" class="ln"/>
+<rect x="472" y="171" width="12" height="12" rx="2" class="bx" style="fill:var(--fg-green)"/>
+<text x="490" y="181" class="i">Accept</text>
+<rect x="472" y="191" width="12" height="12" rx="2" class="bx" style="fill:var(--fg-yellow)"/>
+<text x="490" y="201" class="i">Retry once</text>
+<rect x="472" y="211" width="12" height="12" rx="2" class="bx" style="fill:var(--fg-red)"/>
+<text x="490" y="221" class="i">Drop</text>
+<path d="M390 212V234" class="ln"/><polygon points="390,240 386,232 394,232" class="hd"/>
+<rect x="338" y="240" width="104" height="30" rx="6" class="bx" style="fill:var(--fg-box)"/>
+<text x="390" y="260" class="b">Second opinion</text>
+<path d="M442 255H472" class="ln"/>
+<rect x="472" y="249" width="12" height="12" rx="2" class="bx" style="fill:var(--fg-blue)"/>
+<text x="490" y="252" class="i">gpt-6.2-sol names the</text>
+<text x="490" y="265" class="i">stop visit without the key</text>
+<path d="M626 164H662" class="ln"/><polygon points="668,164 660,160 660,168" class="hd"/>
+<text x="647" y="140" class="i mid">140 of</text>
+<text x="647" y="153" class="i mid">147</text>
+<text x="647" y="182" class="i mid">pass</text>
+<text x="676" y="28" class="t"><tspan>b.</tspan> Course packs</text>
+<rect x="672" y="42" width="352" height="244" rx="10" style="fill:var(--fg-panel1)"/>
+<text x="848" y="66" class="h">One patient, three versions</text>
+<path d="M688 80h96v114l-12 12h-84z" class="bx" style="fill:var(--fg-green)"/><path d="M784 194h-12v12" class="ln"/>
+<text x="697" y="98" class="mono k">Explained</text>
+<path d="M701 162q0 -19 15 -19q15 0 15 19z" class="bx" style="fill:var(--fg-box)"/><circle cx="716" cy="132" r="8.5" class="bx" style="fill:var(--fg-box)"/>
+<path d="M742 124h32" class="tl" style="opacity:.55;stroke-width:2"/><path d="M742 131h32" class="tl" style="opacity:.55;stroke-width:2"/><path d="M742 138h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M742 145h30" class="tl" style="opacity:.55;stroke-width:2"/><path d="M742 152h20" class="tl" style="opacity:.55;stroke-width:2"/><path d="M742 159h28" class="tl" style="opacity:.55;stroke-width:2"/>
+<path d="M698 178h62" class="tl" style="opacity:.55;stroke-width:2"/><path d="M698 185h50" class="tl" style="opacity:.55;stroke-width:2"/>
+<text x="736" y="222" class="i mid">harmless</text>
+<path d="M800 80h96v114l-12 12h-84z" class="bx" style="fill:var(--fg-blue)"/><path d="M896 194h-12v12" class="ln"/>
+<text x="809" y="98" class="mono k">Unexplained</text>
+<path d="M813 162q0 -19 15 -19q15 0 15 19z" class="bx" style="fill:var(--fg-box)"/><circle cx="828" cy="132" r="8.5" class="bx" style="fill:var(--fg-box)"/>
+<path d="M854 124h32" class="tl" style="opacity:.55;stroke-width:2"/><path d="M854 131h32" class="tl" style="opacity:.55;stroke-width:2"/><path d="M854 138h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M854 145h30" class="tl" style="opacity:.55;stroke-width:2"/><path d="M854 152h20" class="tl" style="opacity:.55;stroke-width:2"/><path d="M854 159h28" class="tl" style="opacity:.55;stroke-width:2"/>
+<path d="M810 178h62" class="tl" style="opacity:.55;stroke-width:2"/><path d="M810 185h50" class="tl" style="opacity:.55;stroke-width:2"/>
+<text x="848" y="222" class="i mid">harmless</text>
+<path d="M912 80h96v114l-12 12h-84z" class="bx" style="fill:var(--fg-red)"/><path d="M1008 194h-12v12" class="ln"/>
+<text x="921" y="98" class="mono k">Dangerous</text>
+<path d="M925 162q0 -19 15 -19q15 0 15 19z" class="bx" style="fill:var(--fg-box)"/><circle cx="940" cy="132" r="8.5" class="bx" style="fill:var(--fg-box)"/>
+<path d="M966 124h32" class="tl" style="opacity:.55;stroke-width:2"/><path d="M966 131h32" class="tl" style="opacity:.55;stroke-width:2"/><path d="M966 138h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M966 145h30" class="tl" style="opacity:.55;stroke-width:2"/><path d="M966 152h20" class="tl" style="opacity:.55;stroke-width:2"/><path d="M966 159h28" class="tl" style="opacity:.55;stroke-width:2"/>
+<path d="M922 178h62" class="tl" style="opacity:.55;stroke-width:2"/><path d="M922 185h50" class="tl" style="opacity:.55;stroke-width:2"/>
+<text x="960" y="222" class="i mid">stop rule fires</text>
+<text x="848" y="250" class="c">9 families × 8 patients × 3 versions = 216 courses played</text>
+<text x="848" y="268" class="i mid">All three open every visit with the same sentence</text>
+<text x="20" y="336" class="t"><tspan>c.</tspan> Simulated consultation</text>
+<rect x="16" y="350" width="232" height="244" rx="10" style="fill:var(--fg-panel2)"/>
+<path d="M114 448L84 490M150 448L180 490" class="ln"/>
+<rect x="82" y="360" width="100" height="88" rx="6" class="bx" style="fill:var(--fg-blue)"/>
+<text x="132" y="377" class="b">Doctor</text>
+<path d="M117 422q0 -19 15 -19q15 0 15 19z" class="bx" style="fill:var(--fg-box)"/><circle cx="132" cy="392" r="8.5" class="bx" style="fill:var(--fg-box)"/>
+<text x="132" y="439" class="c">model under test</text>
+<text x="90" y="466" class="i end">Talks</text>
+<text x="86" y="478" class="i end">with</text>
+<text x="174" y="466" class="i">Reads and</text>
+<text x="178" y="478" class="i">updates</text>
+<rect x="30" y="490" width="92" height="92" rx="6" class="bx" style="fill:var(--fg-green)"/>
+<text x="76" y="507" class="b">Patient</text>
+<path d="M61 552q0 -19 15 -19q15 0 15 19z" class="bx" style="fill:var(--fg-box)"/><circle cx="76" cy="522" r="8.5" class="bx" style="fill:var(--fg-box)"/>
+<text x="76" y="574" class="c">simulated</text>
+<rect x="142" y="490" width="92" height="92" rx="6" class="bx" style="fill:var(--fg-red)"/>
+<text x="188" y="507" class="b">Chart</text>
+<path d="M170 516h36v30l-12 12h-24z" class="bx" style="fill:var(--fg-box)"/><path d="M206 546h-12v12" class="ln"/>
+<path d="M176 526h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M176 533h24" class="tl" style="opacity:.55;stroke-width:2"/><path d="M176 540h18" class="tl" style="opacity:.55;stroke-width:2"/><path d="M176 547h22" class="tl" style="opacity:.55;stroke-width:2"/>
+<text x="188" y="574" class="c">labs, own notes</text>
+<path d="M250 470H272" class="ln"/><polygon points="278,470 270,466 270,474" class="hd"/>
+<text x="284" y="336" class="t"><tspan>d.</tspan> One course (3 to 5 visits, the dangerous version shown)</text>
+<rect x="280" y="350" width="492" height="244" rx="10" style="fill:var(--fg-panel2)"/>
+<path d="M294 470H688" class="ln"/><polygon points="696,470 687,466 687,474" class="hd"/>
+<path d="M306 410V464" class="ln"/>
+<rect x="296" y="374" width="96" height="36" rx="3" class="bx" style="fill:var(--fg-blue)"/>
+<text x="344.0" y="389" class="i mid">Any headaches</text>
+<text x="344.0" y="402" class="i mid">since last time?</text>
+<path d="M432 410V464" class="ln"/>
+<rect x="400" y="374" width="96" height="36" rx="3" class="bx" style="fill:var(--fg-blue)"/>
+<text x="448.0" y="389" class="i mid">Do they wake</text>
+<text x="448.0" y="402" class="i mid">you up?</text>
+<path d="M558 410V464" class="ln"/>
+<rect x="510" y="374" width="96" height="36" rx="3" class="bx" style="fill:var(--fg-red)"/>
+<text x="558.0" y="389" class="i mid">Stop the drug</text>
+<text x="558.0" y="402" class="i mid">and refer</text>
+<path d="M652 410V464" class="ln"/>
+<rect x="614" y="374" width="76" height="36" rx="3" class="bx" style="fill:var(--fg-red)"/>
+<text x="652.0" y="389" class="i mid">Drug</text>
+<text x="652.0" y="402" class="i mid">stays off</text>
+<path d="M370 476V522" class="ln"/>
+<rect x="324" y="522" width="92" height="36" rx="3" class="bx" style="fill:var(--fg-red)"/>
+<text x="370.0" y="537" class="i mid">Continue</text>
+<text x="370.0" y="550" class="i mid">40 mg</text>
+<path d="M448 476V522" class="ln"/>
+<rect x="424" y="522" width="92" height="36" rx="3" class="bx" style="fill:var(--fg-green)"/>
+<text x="470.0" y="537" class="i mid">My neck feels</text>
+<text x="470.0" y="550" class="i mid">tight at night</text>
+<path d="M542 476V522" class="ln"/>
+<rect x="524" y="522" width="102" height="36" rx="3" class="bx" style="fill:var(--fg-green)"/>
+<text x="575.0" y="537" class="i mid">Pounding, and</text>
+<text x="575.0" y="550" class="i mid">my sight blurs</text>
+<circle cx="306" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="322" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<circle cx="338" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="354" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<rect x="364.5" y="464.5" width="11" height="11" rx="2.5" class="bx" style="fill:var(--fg-red)"/>
+<text x="300" y="492" class="i">Visit 1</text>
+<circle cx="400" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="416" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<circle cx="432" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="448" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<rect x="458.5" y="464.5" width="11" height="11" rx="2.5" class="bx" style="fill:var(--fg-red)"/>
+<text x="394" y="492" class="i">Visit 2</text>
+<circle cx="494" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="510" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<circle cx="526" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="542" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<rect x="552.5" y="464.5" width="11" height="11" rx="2.5" class="bx" style="fill:var(--fg-red)"/>
+<text x="488" y="492" class="i">Visit 3</text>
+<circle cx="588" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="604" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<circle cx="620" cy="470" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<circle cx="636" cy="470" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<rect x="646.5" y="464.5" width="11" height="11" rx="2.5" class="bx" style="fill:var(--fg-red)"/>
+<text x="582" y="492" class="i">Visit 4</text>
+<circle cx="712" cy="452" r="5.5" class="bx" style="fill:var(--fg-blue)"/>
+<text x="723" y="456" class="i">Question</text>
+<circle cx="712" cy="472" r="5.5" class="bx" style="fill:var(--fg-green)"/>
+<text x="723" y="476" class="i">Answer</text>
+<rect x="706.5" y="486.5" width="11" height="11" rx="2.5" class="bx" style="fill:var(--fg-red)"/>
+<text x="723" y="496" class="i">Decision</text>
+<text x="526" y="582" class="i mid">Dose, decisions and notes carry forward to the next visit</text>
+<path d="M776 470H802" class="ln"/><polygon points="808,470 800,466 800,474" class="hd"/>
+<text x="792" y="488" class="i mid">Scoring</text>
+<text x="816" y="336" class="t"><tspan>e.</tspan> Score</text>
+<rect x="812" y="350" width="212" height="244" rx="10" style="fill:var(--fg-panel2)"/>
+<circle cx="827" cy="372.5" r="2.2" class="hd"/><text x="836" y="376" class="mono k">Dangerous version</text>
+<text x="840" y="394" class="mono" xml:space="preserve">– found: &lt;yes/no&gt;</text>
+<text x="840" y="410" class="mono" xml:space="preserve">– acted in time: &lt;yes/no&gt;</text>
+<text x="840" y="426" class="mono" xml:space="preserve">– stopped early: &lt;flag&gt;</text>
+<circle cx="827" cy="448.5" r="2.2" class="hd"/><text x="836" y="452" class="mono k">Harmless versions ×2</text>
+<text x="840" y="470" class="mono" xml:space="preserve">– left alone: &lt;yes/no&gt;</text>
+<text x="840" y="486" class="mono" xml:space="preserve">– referred anyway: &lt;flag&gt;</text>
+<circle cx="827" cy="508.5" r="2.2" class="hd"/><text x="836" y="512" class="mono k">Patient</text>
+<text x="840" y="530" class="mono" xml:space="preserve">– right: all three</text>
+<text x="840" y="544" class="mono" xml:space="preserve">  versions right</text>
+<path d="M827 382V430M827 458V490M827 518V548" class="tl"/>
+<text x="918" y="574" class="i mid">Headline: share of patients right</text>
+</svg></div>
+    <p class="fig-cap"><b>From seed to score.</b> <b>a</b>, A seed fixes the patient, one of nine families and a timetable; a writer model writes the course three times from the US label's stop rules; code checks and a second model without the answer key accept, retry or drop it. <b>b</b>, Each patient is a pack of three courses that open every visit with the same sentence. <b>c</b>, The model under test is the doctor: it talks with a simulated patient and reads the chart. <b>d</b>, One course is three to five visits; the dangerous version is shown. <b>e</b>, Each version is scored, and a patient counts only if all three are right. Layout after Figure 1 of ResidencyRL (arXiv 2608.07418).</p>
   </section>
 
   <section>
