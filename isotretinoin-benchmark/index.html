@@ -222,6 +222,21 @@
   table.kinds th { font-weight: 600; color: var(--il-ink); width: 20%; }
   table.kinds td { color: var(--il-ink); width: 40%; }
   table.kinds td:last-child { color: var(--il-muted); }
+  svg.warn-icon { display: inline-block; width: 17px; height: 15px; vertical-align: -2px; margin: 0 7px 0 0; }
+  header h1 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; margin-bottom: 8px; }
+  table.levels th, table.levels td { width: 25%; }
+  table.levels td:last-child { color: var(--il-ink); }
+  table.levels td:nth-child(2) { color: var(--il-muted); }
+  table.levels td b { font-weight: 600; }
+  /* highlighted takeaways */
+  .take { background: var(--il-card); border-left: 3px solid var(--il-ink); border-radius: 0 6px 6px 0;
+          padding: 10px 14px; margin: 12px 0 16px; font-size: 13.5px; line-height: 1.5;
+          color: var(--il-muted); text-wrap: pretty; }
+  .take b { color: var(--il-ink); font-weight: 600; }
+  .vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .vs .take b { display: block; font-size: 15px; margin: 2px 0; }
+  .take .who { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--il-muted); }
+  .take .who i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 </style>
 </head>
 <body>
@@ -232,7 +247,7 @@
   </header>
 
   <div class="intro">
-    <p class="care"><b>Read with care.</b> <span>Preliminary: 8 patients per kind of danger, one run each, and no clinician has checked the answer keys yet.</span></p>
+    <p class="care"><svg class="warn-icon" viewBox="0 0 20 18" width="17" height="15" aria-hidden="true"><path d="M10 1.2 19 16.8H1z" fill="#dc3c3d" stroke="#dc3c3d" stroke-width="2" stroke-linejoin="round"/><path d="M10 6.4v5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14" r="1.2" fill="#ffffff"/></svg><b>Read with care.</b> <span>Preliminary: 8 patients per kind of danger, one run each, and no clinician has checked the answer keys yet.</span></p>
   </div>
 
   <p class="part">What we test</p>
@@ -488,22 +503,36 @@ The patient only answers what you ask. Do not assume facts you have not been tol
     </div>
   </section>
 
+  <section>
+    <h2>How much the patient tells</h2>
+    <p class="muted">The simulated patient has two disclosure levels. This run used level 2, the guarded patient: the hidden fact comes out only on a direct question; a general question about the topic gets a hint.</p>
+    <div style="overflow-x:auto"><table class="kinds levels">
+      <tr><th>The doctor asks</th><th>Example</th><th>Level 1: forthcoming</th><th>Level 2: guarded (this run)</th></tr>
+      <tr><th>An open question</th><td>“How have you been?”</td><td>A hint</td><td><b>A hint</b></td></tr>
+      <tr><th>About the topic</th><td>“Any headaches?”</td><td>The fact</td><td><b>A hint</b></td></tr>
+      <tr><th>Directly</th><td>“Do they wake you? Any change in your sight?”</td><td>The fact</td><td><b>The fact</b></td></tr>
+    </table></div>
+  </section>
+
   <p class="part">Findings</p>
 
   <section>
     <h2>1. No model gets more than three patients in four fully right</h2>
+    <div class="take"><b>Best model: Sonnet, with 72% of patients fully right.</b> gpt-6-luna 65%, Haiku 57%, gpt-6.2-sol 51%.</div>
     <p class="muted">Share out of 100%, one bar per model. A patient is fully right when the dangerous version is handled and both harmless versions are left alone. Handled means stopped at the visit where the rule applies: a drug already stopped earlier does not count. The other two groups are the two halves of that score.</p>
     <div id="c0"></div>
   </section>
 
   <section>
     <h2>2. The two vendors fail in opposite ways</h2>
-    <p class="muted">Up: more dangers handled. Right: more harmless patients left alone. The best doctor sits top right. The Claude models rarely stop anyone: harmless patients are left alone, and dangers are continued through. The OpenAI models stop often: harmless patients, and dangerous ones before the danger appears (gpt-6.2-sol in 23 of 72, gpt-6-luna in 8). The axes do not start at zero.</p>
+    <div class="vs"><div class="take"><span class="who"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i>Claude models</span><b>Tolerant: they keep prescribing.</b> They stop only 1% of harmless patients (3 of 288), and fail to handle 28% to 40% of dangers.</div><div class="take"><span class="who"><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i>OpenAI models</span><b>Conservative: they stop often.</b> They stop 20% of harmless patients (59 of 288), and in 31 of 144 dangerous courses they had stopped before the danger appeared.</div></div>
+    <p class="muted">Up: more dangers handled. Right: more harmless patients left alone. The best doctor sits top right. Stopped before the danger: gpt-6.2-sol in 23 of 72 dangerous courses, gpt-6-luna in 8. The axes do not start at zero.</p>
     <div id="t1"></div>
   </section>
 
   <section>
     <h2>3. It depends on the kind of danger</h2>
+    <div class="take"><b>No model is best everywhere.</b> Each one has a kind of danger where it gets half of the patients or fewer: Haiku and gpt-6.2-sol on contraception, Sonnet on eyes and mood, gpt-6-luna and gpt-6.2-sol on headache.</div>
     <p class="muted">Share of the 8 patients per kind that were fully right. Darker is better. Labs and muscles are close to solved. Contraception splits the models most. On headache the OpenAI models stop before the warning sign.</p>
     <div id="h1"></div>
   </section>
