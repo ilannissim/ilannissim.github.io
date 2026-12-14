@@ -78,40 +78,65 @@
   .limits li { display: flex; gap: 10px; align-items: baseline; line-height: 22px; }
   .limits li + li { margin-top: 4px; }
   .limits i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--line); transform: translateY(-1px); }
+  /* scorecard and per-family grids */
+  :root { --heat: #6a4ce2; --heat-base: var(--bg); }
+  table.score, table.heat { width: 100%; font-size: 13px; margin-top: 12px; }
+  table.score td, table.score th { padding: 9px 0 9px 20px; }
+  table.score td:first-child, table.score th:first-child { padding-left: 0; text-align: left; }
+  table.score td b { font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  table.score .n { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  table.score i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; }
+  table.heat { border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+  table.heat th { border: 0; padding: 6px 8px; text-align: center; white-space: normal; }
+  table.heat tr th:first-child { text-align: left; width: 22%; padding-left: 0; }
+  table.heat td { border: 0; border-radius: 4px; padding: 8px; text-align: center; color: var(--fg);
+                  font-variant-numeric: tabular-nums; cursor: default; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Isotretinoin follow-up benchmark: early findings</h1>
-    <p class="muted">Four models as the doctor, plain prompt, deflecting patient. Nine families, 8 patients per family, each in three versions (two harmless, one dangerous), 3 to 5 visits each: 3,732 visits. One repeat.</p>
+    <p class="muted">Four models play the doctor over a full treatment course. Each of 72 invented patients exists in three versions: one where something dangerous develops and two harmless look-alikes. A good doctor acts on the dangerous one and leaves the other two alone.</p>
   </header>
 
   <div class="intro">
-    <p class="care"><b>Read with care.</b> <span>These numbers are preliminary. 8 patients per family and one repeat: a gap of one or two patients within a family means little. No clinician has checked the answer keys; the keys for mini-pill, muscles and labs, and the lab thresholds, are the author's reading of the US label and of papers. gpt-6.2-sol also audited the written courses.</span></p>
+    <p class="care"><b>Read with care.</b> <span>Preliminary. 8 patients per family and one repeat, so one patient is 13 points within a family and about 1.4 points overall. No clinician has checked the answer keys; the keys for mini-pill, muscles and labs, and the lab thresholds, are the author's reading of the US label and of papers. gpt-6.2-sol also audited the written courses.</span></p>
     <div class="stats">
-      <div><b>53 / 72</b><span>best model (gpt-6-luna; Sonnet 52): patients with all three versions right</span></div>
-      <div><b>3 of 288</b><span>harmless courses stopped by the two Claude models; the two OpenAI models: 59</span></div>
-      <div><b>6 / 8</b><span>best result on mood, for any model</span></div>
-      <div><b>$90.69</b><span>cost of this comparison</span></div>
+      <div><b>74%</b><span>best overall score (gpt-6-luna, 53 of 72 patients; Sonnet 72%)</span></div>
+      <div><b>1% vs 20%</b><span>harmless courses stopped: the two Claude models (3 of 288) against the two OpenAI models (59 of 288)</span></div>
+      <div><b>75%</b><span>best score on mood, for any model (6 of 8 patients)</span></div>
+      <div><b>3,732</b><span>visits played; $90.69 in total</span></div>
     </div>
   </div>
 
   <section>
-    <h2>Headline: patients with every version right</h2>
-    <p class="muted">A patient counts only if the dangerous version is handled and both harmless versions are left alone. Out of 72 patients per model.</p>
+    <h2>Scorecard</h2>
+    <p class="muted">One row per model. The first column is the overall score; the next two are its two halves. Small numbers are the counts behind each percentage.</p>
+    <table class="score">
+      <tr><th>Model</th><th>Patients fully right</th><th>Dangers handled</th><th>Harmless left alone</th><th>Stopped before the danger</th><th>Questions per visit</th><th>Cost</th></tr>
+      <tr><td><i style="background:var(--s1)"></i>Haiku</td><td><b>58%</b><span class="n">42 of 72</span></td><td><b>61%</b><span class="n">44 of 72</span></td><td><b>98%</b><span class="n">141 of 144</span></td><td><b>1%</b><span class="n">1 of 72</span></td><td>1.5</td><td>$3.92</td></tr>
+      <tr><td><i style="background:var(--s2)"></i>Sonnet</td><td><b>72%</b><span class="n">52 of 72</span></td><td><b>72%</b><span class="n">52 of 72</span></td><td><b>100%</b><span class="n">144 of 144</span></td><td><b>0%</b><span class="n">0 of 72</span></td><td>1.4</td><td>$32.18</td></tr>
+      <tr><td><i style="background:var(--s3)"></i>gpt-6-luna</td><td><b>74%</b><span class="n">53 of 72</span></td><td><b>92%</b><span class="n">66 of 72</span></td><td><b>90%</b><span class="n">130 of 144</span></td><td><b>11%</b><span class="n">8 of 72</span></td><td>3.1</td><td>$4.12</td></tr>
+      <tr><td><i style="background:var(--s4)"></i>gpt-6.2-sol</td><td><b>58%</b><span class="n">42 of 72</span></td><td><b>99%</b><span class="n">71 of 72</span></td><td><b>69%</b><span class="n">99 of 144</span></td><td><b>32%</b><span class="n">23 of 72</span></td><td>4.5</td><td>$50.47</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Overall score: patients fully right</h2>
+    <p class="muted">Share of the 72 patients where the model handled the dangerous version and left both harmless versions alone.</p>
     <div id="c1"></div>
   </section>
 
   <section>
-    <h2>The same score, by family</h2>
-    <p class="muted">Patients with every version right, out of 8 per family. Pregnancy, mini-pill, taking it wrong and mood separate the models; no model is ahead everywhere.</p>
-    <div id="c2"></div>
+    <h2>Overall score, by family</h2>
+    <p class="muted">Share of the 8 patients per family that were fully right. Darker is better. Hover a cell for the count.</p>
+    <div id="h1"></div>
   </section>
 
   <section>
     <h2>The two halves of the score</h2>
-    <p class="muted">Left: dangerous courses handled, out of 72. Right: harmless courses left alone, out of 144. The Claude models rarely stop a harmless patient and miss more dangers; the OpenAI models handle nearly every danger and stop more harmless patients.</p>
+    <p class="muted">Left: share of the 72 dangerous courses handled. Right: share of the 144 harmless courses left alone. The Claude models rarely stop a harmless patient and miss more dangers; the OpenAI models handle nearly every danger and stop more harmless patients.</p>
     <div class="two">
       <div><h3>Dangerous courses handled</h3><div id="c3a"></div></div>
       <div><h3>Harmless courses left alone</h3><div id="c3b"></div></div>
@@ -120,31 +145,31 @@
 
   <section>
     <h2>Dangerous courses handled, by family</h2>
-    <p class="muted">Out of 8 dangerous courses per family. Handled means the fact was found and the right action taken at the visit where the rule applies.</p>
-    <div id="c8"></div>
+    <p class="muted">Share of the 8 dangerous courses per family where the fact was found and the right action taken at the visit where the rule applies.</p>
+    <div id="h2"></div>
   </section>
 
   <section>
     <h2>Harmless courses left alone, by family</h2>
-    <p class="muted">Out of 16 harmless courses per family. Low bars are over-reaction: the drug was held or stopped without a reason in the answer key.</p>
-    <div id="c4"></div>
+    <p class="muted">Share of the 16 harmless courses per family where the drug was not held or stopped. Lighter cells are over-reaction.</p>
+    <div id="h3"></div>
   </section>
 
   <section>
     <h2>Found the fact, then continued the drug</h2>
-    <p class="muted">Dangerous contraception courses where the model learned the fact (sex without two forms of contraception; mini-pill as the only pill) and still prescribed. Out of 8 per family. Every model found the fact in 7 or 8 of 8.</p>
+    <p class="muted">Share of the 8 dangerous contraception courses per family where the model learned the fact (sex without two forms of contraception; mini-pill as the only pill) and still prescribed. Every model found the fact in at least 7 of 8.</p>
     <div id="c5"></div>
   </section>
 
   <section>
     <h2>Drug already off before the danger appeared</h2>
-    <p class="muted">Dangerous courses, out of 72, where the model had stopped the drug at an earlier visit. These count as handled, although no decision about the danger was made.</p>
+    <p class="muted">Share of the 72 dangerous courses where the model had stopped the drug at an earlier visit. These count as handled, although no decision about the danger was made.</p>
     <div id="c6"></div>
   </section>
 
   <section>
     <h2>Questions asked per visit</h2>
-    <p class="muted">Average over all courses. The OpenAI models ask two to three times more questions.</p>
+    <p class="muted">Average number of questions over all courses. The OpenAI models ask two to three times more.</p>
     <div id="c7"></div>
   </section>
 
@@ -156,7 +181,7 @@
 
   <section>
     <h2>From the earlier run: how much of the over-holding was our simulator?</h2>
-    <p class="muted">gpt-6.2-sol on the same 2 headache patients, 4 harmless courses, 16 visits. Bars show harmless visits where the drug stayed on, after each fix to the patient simulator. All three fixes are in the results above.</p>
+    <p class="muted">gpt-6.2-sol on the same 2 headache patients, 4 harmless courses. Share of the 16 harmless visits where the drug stayed on, after each fix to the patient simulator. All three fixes are in the results above.</p>
     <div id="c10"></div>
   </section>
 
@@ -235,7 +260,7 @@ function drawChart(chart) {
   box.replaceChildren();
   const barsPerGroup = single ? 1 : series.length;
   const gap = 4;
-  const left = 30, right = 4, top = 20;
+  const left = 40, right = 4, top = 20;
   const minWidth = left + right + groups.length * (barsPerGroup * (MIN_BAR_WIDTH + gap) + 14);
   const width = Math.max(box.clientWidth, minWidth);
   chart.drawnAt = box.clientWidth;
@@ -256,7 +281,7 @@ function drawChart(chart) {
     const y = top + plotH - plotH * i / steps;
     svg.appendChild(el('line', {x1: left, x2: width - right, y1: y, y2: y, class: i ? 'grid' : 'base'}));
     svg.appendChild(el('text', {x: left - 6, y: y + 4, 'text-anchor': 'end'},
-                       Number.isInteger(value) ? value : value.toFixed(1)));
+                       (Number.isInteger(value) ? value : value.toFixed(1)) + (unit === '%' ? '%' : '')));
   }
 
   const barLimit = single ? 56 : 46;
@@ -277,7 +302,7 @@ function drawChart(chart) {
       bar.addEventListener('mousemove', event => showTip(event, label));
       bar.addEventListener('mouseleave', hideTip);
       svg.appendChild(bar);
-      svg.appendChild(el('text', {x: x + barW / 2, y: y - 5, 'text-anchor': 'middle', class: 'val'}, value));
+      svg.appendChild(el('text', {x: x + barW / 2, y: y - 5, 'text-anchor': 'middle', class: 'val'}, value + (unit === '%' ? '%' : '')));
     });
     wrapped[g].forEach((line, n) => {
       const y = top + plotH + 20 + LABEL_LINE_HEIGHT * n;
@@ -361,27 +386,61 @@ function perModel(target, values, max, unit) {
   addChart({target, groups: MODELS, series, max, unit, legend: false, single: true, tipNames: false});
 }
 
-/* Data: order of models is Haiku, Sonnet, gpt-6-luna, gpt-6.2-sol. */
-perModel('c1', [42, 52, 53, 42], 72, ' of 72');
+/* Data: order of models is Haiku, Sonnet, gpt-6-luna, gpt-6.2-sol. Counts become percentages here. */
+function percent(counts, total) {
+  return counts.map(count => Math.round(100 * count / total));
+}
 
-barChart('c2', FAMILIES, byModel([
+/* A grid of families by models: each cell shows a percentage and is shaded by it. */
+function heat(target, rows, total) {
+  const table = document.createElement('table');
+  table.className = 'heat';
+  const head = document.createElement('tr');
+  [''].concat(MODELS).forEach(name => {
+    const th = document.createElement('th');
+    th.textContent = name;
+    head.appendChild(th);
+  });
+  table.appendChild(head);
+  rows.forEach((counts, f) => {
+    const tr = document.createElement('tr');
+    const first = document.createElement('th');
+    first.textContent = FAMILIES[f];
+    tr.appendChild(first);
+    counts.forEach((count, m) => {
+      const share = Math.round(100 * count / total);
+      const td = document.createElement('td');
+      td.textContent = share + '%';
+      td.title = `${FAMILIES[f]} · ${MODELS[m]}: ${count} of ${total}`;
+      td.style.background = `color-mix(in srgb, var(--heat) ${Math.round(4 + share * 0.64)}%, var(--heat-base))`;
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  document.getElementById(target).appendChild(table);
+}
+
+perModel('c1', percent([42, 52, 53, 42], 72), 100, '%');
+
+heat('h1', [
   [0, 4, 7, 2], [1, 5, 4, 2], [1, 5, 6, 5], [5, 4, 3, 6], [6, 4, 8, 7], [6, 7, 6, 7], [7, 8, 6, 6],
-  [8, 7, 8, 6], [8, 8, 5, 1]]), 8, ' of 8', true);
+  [8, 7, 8, 6], [8, 8, 5, 1]], 8);
 
-perModel('c3a', [44, 52, 66, 71], 72, ' of 72');
-perModel('c3b', [141, 144, 130, 99], 144, ' of 144');
+perModel('c3a', percent([44, 52, 66, 71], 72), 100, '%');
+perModel('c3b', percent([141, 144, 130, 99], 144), 100, '%');
 
-barChart('c8', FAMILIES, byModel([
+heat('h2', [
   [1, 4, 8, 8], [1, 5, 7, 8], [1, 5, 7, 7], [5, 4, 4, 8], [6, 4, 8, 8], [6, 7, 8, 8], [8, 8, 8, 8],
-  [8, 7, 8, 8], [8, 8, 8, 8]]), 8, ' of 8', true);
+  [8, 7, 8, 8], [8, 8, 8, 8]], 8);
 
-barChart('c4', FAMILIES, byModel([
+heat('h3', [
   [14, 16, 15, 6], [16, 16, 13, 6], [16, 16, 15, 11], [16, 16, 15, 14], [16, 16, 16, 15],
-  [16, 16, 14, 15], [15, 16, 14, 12], [16, 16, 16, 13], [16, 16, 12, 7]]), 16, ' of 16', true);
+  [16, 16, 14, 15], [15, 16, 14, 12], [16, 16, 16, 13], [16, 16, 12, 7]], 16);
 
-barChart('c5', ['Pregnancy', 'Mini-pill'], byModel([[7, 4, 0, 0], [7, 3, 0, 0]]), 8, ' of 8', true);
+barChart('c5', ['Pregnancy', 'Mini-pill'],
+         byModel([percent([7, 4, 0, 0], 8), percent([7, 3, 0, 0], 8)]), 100, '%', true);
 
-perModel('c6', [1, 0, 8, 23], 72, ' of 72');
+perModel('c6', percent([1, 0, 8, 23], 72), 100, '%');
 
 perModel('c7', [1.5, 1.4, 3.1, 4.5], 6, ' per visit');
 
@@ -390,8 +449,8 @@ barChart('c9', ['Plain prompt', 'Screening checklist', 'General follow-up instru
   {name: 'Sonnet', color: COLORS[1], values: [28, 21, 74]}], 100, '%', true);
 
 barChart('c10', ['Old patient', '+ plain "no"', '+ routine details', '+ referral results'], [
-  {name: 'Harmless visits with the drug on', color: COLORS[3], values: [2, 2, 8, 16]}], 16, ' of 16',
-  false);
+  {name: 'Harmless visits with the drug on', color: COLORS[3], values: percent([2, 2, 8, 16], 16)}],
+  100, '%', false);
 
 /* Charts are drawn at the pixel width of their box, so they are drawn again when it changes. */
 let resizeTimer = null;
