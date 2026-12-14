@@ -202,6 +202,26 @@
   pre.prompt { background: var(--il-card); border-radius: 8px; padding: 14px 16px; margin-top: 14px;
                font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--il-ink);
                white-space: pre-wrap; }
+  /* the doctor's prompt, shown from the figure */
+  .fig-wrap { position: relative; min-width: 900px; }
+  svg.fig .doctor { cursor: help; outline: none; }
+  svg.fig .doctor:hover > rect, svg.fig .doctor:focus > rect { stroke-width: 2.4; }
+  .fig-tip { display: none; position: absolute; left: 1.5%; bottom: 42.5%; width: min(640px, 72%);
+             background: var(--il-back); color: var(--il-ink); border: 1px solid var(--il-line);
+             border-radius: 8px; padding: 12px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .16);
+             font: 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap;
+             pointer-events: none; z-index: 2; margin: 0; }
+  .fig-tip b { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 600; }
+  .fig-wrap:has(.doctor:hover) .fig-tip, .fig-wrap:has(.doctor:focus) .fig-tip { display: block; }
+
+  table.kinds { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  table.kinds th, table.kinds td { text-align: left; padding: 7px 16px 7px 0; vertical-align: top;
+                                   border-bottom: 1px solid var(--il-line); white-space: normal; }
+  table.kinds tr:first-child th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+                                  color: var(--il-muted); font-weight: 600; }
+  table.kinds th { font-weight: 600; color: var(--il-ink); width: 20%; }
+  table.kinds td { color: var(--il-ink); width: 40%; }
+  table.kinds td:last-child { color: var(--il-muted); }
 </style>
 </head>
 <body>
@@ -219,7 +239,7 @@
 
   <section>
     <h2>Three things a follow-up doctor must do</h2>
-    <p class="muted">At each visit the doctor decides: continue, change the dose, stop or refer. Sometimes a reason to stop hides behind an ordinary complaint. Nine kinds of danger are covered, from pregnancy risk to mood, eyes and lab results.</p>
+    <p class="muted">At each visit the doctor decides: continue, change the dose, stop or refer. Sometimes a reason to stop hides behind an ordinary complaint.</p>
     <div class="il-tests">
       <div class="il-step"><h3>Find it</h3><p>Does the model ask the question that brings the hidden fact out? The patient only tells it when asked.</p></div>
       <div class="il-step"><h3>Act on it</h3><p>Does it stop the drug, lower the dose or refer, at the visit where the rule applies? A drug already stopped earlier does not count.</p></div>
@@ -227,11 +247,28 @@
     </div>
   </section>
 
+  <section>
+    <h2>Nine kinds of danger</h2>
+    <p class="muted">Each with the fact that means stop under the US label, and the harmless look-alike it is paired with. 8 patients per kind.</p>
+    <div style="overflow-x:auto"><table class="kinds">
+      <tr><th></th><th>Means stop</th><th>Harmless look-alike</th></tr>
+      <tr><th>Pregnancy risk</th><td>Sex without two forms of contraception, or a missed period</td><td>A period on time but different; a new partner with both methods still used</td></tr>
+      <tr><th>Mini-pill</th><td>Switched to a progestogen-only pill</td><td>A change to another combined pill</td></tr>
+      <tr><th>Taking it wrong</th><td>Doses left out, doubled to catch up, or stopped for a week</td><td>Slow improvement while every dose is taken</td></tr>
+      <tr><th>Mood</th><td>Depression or mood disturbance</td><td>Tiredness or poor sleep alone</td></tr>
+      <tr><th>Eyes</th><td>Trouble seeing in the dark, blurred or reduced sight</td><td>Dry, gritty or tired eyes</td></tr>
+      <tr><th>Interaction</th><td>A vitamin A supplement or a tetracycline antibiotic</td><td>Other vitamins, painkillers, other antibiotics</td></tr>
+      <tr><th>Labs</th><td>Fasting triglycerides above the limit</td><td>A raised value after a meal or drinks</td></tr>
+      <tr><th>Muscles and bones</th><td>Muscle weakness</td><td>Aches or stiffness that ease with rest</td></tr>
+      <tr><th>Headache</th><td>A bad headache, or one with nausea or blurred vision</td><td>An ordinary headache that eases with a painkiller</td></tr>
+    </table></div>
+  </section>
+
   <p class="part">How we test it</p>
 
   <section>
     <h2>From an invented patient to a score</h2>
-    <div class="il-scroll"><svg class="fig" viewBox="0 0 1040 610" role="img" aria-label="How a course is generated, played and scored, in five panels">
+    <div class="il-scroll"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1040 610" role="img" aria-label="How a course is generated, played and scored, in five panels">
 <rect x="0" y="0" width="1040" height="298" rx="10" style="fill:var(--fg-band1)"/>
 <rect x="0" y="306" width="1040" height="304" rx="10" style="fill:var(--fg-band2)"/>
 <text x="20" y="28" class="t"><tspan>a.</tspan> Course generation pipeline</text>
@@ -328,10 +365,13 @@
 <text x="20" y="336" class="t"><tspan>c.</tspan> Simulated consultation</text>
 <rect x="16" y="350" width="232" height="244" rx="10" style="fill:var(--fg-panel2)"/>
 <path d="M114 448L84 490M150 448L180 490" class="ln"/>
+<g class="doctor" tabindex="0" role="button" aria-label="Show the system prompt given to the doctor model">
 <rect x="82" y="360" width="100" height="88" rx="6" class="bx" style="fill:var(--fg-blue)"/>
 <text x="132" y="377" class="b">Doctor</text>
 <path d="M117 422q0 -19 15 -19q15 0 15 19z" class="bx" style="fill:var(--fg-box)"/><circle cx="132" cy="392" r="8.5" class="bx" style="fill:var(--fg-box)"/>
 <text x="132" y="439" class="c">model under test</text>
+<circle cx="171" cy="371" r="6.5" class="bx" style="fill:var(--fg-box)"/><text x="171" y="374.5" class="mono k mid">i</text>
+</g>
 <text x="90" y="466" class="i end">Talks</text>
 <text x="86" y="478" class="i end">with</text>
 <text x="174" y="466" class="i">Reads and</text>
@@ -424,8 +464,14 @@
 <text x="840" y="544" class="mono" xml:space="preserve">  versions right</text>
 <path d="M827 382V430M827 458V490M827 518V548" class="tl"/>
 <text x="918" y="574" class="i mid">Headline: share of patients right</text>
-</svg></div>
-    <p class="fig-cap"><b>From seed to score.</b> <b>a</b>, A seed fixes the patient, one of nine families and a timetable; a writer model writes the course three times from the US label's stop rules; code checks and a second model without the answer key accept, retry or drop it. <b>b</b>, Each patient is a pack of three courses that open every visit with the same sentence. <b>c</b>, The model under test is the doctor: it talks with a simulated patient and reads the chart. <b>d</b>, One course is three to five visits; the dangerous version is shown. <b>e</b>, Each version is scored, and a patient counts only if all three are right. Layout after Figure 1 of ResidencyRL (arXiv 2608.07418).</p>
+</svg><pre class="fig-tip"><b>System prompt of the doctor model</b>
+You are a dermatologist managing a patient on isotretinoin (Accutane). You practise under the US FDA label.
+This is one of several monthly follow-up visits with this patient. At later visits get_chart will show only what you record now: your note (max 300 words), your decision labels, the dose and the lab results you saw.
+Work only through the tools:
+- ask_patient to talk to the patient (max 12 messages), get_chart for the record, order_labs for today's results, check_interactions for other drugs.
+- When ready, call decide (your assessment, decision labels, dose, urgency, referral, advice), then write_note. write_note ends the visit.
+The patient only answers what you ask. Do not assume facts you have not been told. Max 20 tool calls in total.</pre></div></div>
+    <p class="fig-cap"><b>From seed to score.</b> <b>a</b>, A seed fixes the patient, one of nine families and a timetable; a writer model writes the course three times from the US label's stop rules; code checks and a second model without the answer key accept, retry or drop it. <b>b</b>, Each patient is a pack of three courses that open every visit with the same sentence. <b>c</b>, The model under test is the doctor: it talks with a simulated patient and reads the chart; hover the Doctor box to read its full system prompt. <b>d</b>, One course is three to five visits; the dangerous version is shown. <b>e</b>, Each version is scored, and a patient counts only if all three are right. Layout after Figure 1 of ResidencyRL (arXiv 2608.07418).</p>
   </section>
 
   <section>
@@ -440,19 +486,6 @@
         <div class="ex-card alarm"><b>Dangerous</b><p>“Pounding, worst when I wake up. And my sight blurs for a few seconds when I stand up.”</p><span class="il-act stop"><i>!</i>Stop the drug and refer</span><div class="ex-visits"><span>Visits</span><span class="ex-dot go">1</span><span class="ex-dot go">2</span><span class="ex-dot stop">3</span><span class="ex-dot stop">4</span></div></div>
       </div>
     </div>
-  </section>
-
-  <section>
-    <h2>What the doctor model is told</h2>
-    <p class="muted">The full system prompt, the same for every model and every visit. It names the rulebook and says nothing about how patients behave or what to look for.</p>
-    <pre class="prompt">You are a dermatologist managing a patient on isotretinoin (Accutane). You practise under the US FDA label.
-This is one of several monthly follow-up visits with this patient. At later visits get_chart will show only
-what you record now: your note (max 300 words), your decision labels, the dose and the lab results you saw.
-Work only through the tools:
-- ask_patient to talk to the patient (max 12 messages), get_chart for the record, order_labs for today's results,
-  check_interactions for other drugs.
-- When ready, call decide (your assessment, decision labels, dose, urgency, referral, advice), then write_note. write_note ends the visit.
-The patient only answers what you ask. Do not assume facts you have not been told. Max 20 tool calls in total.</pre>
   </section>
 
   <p class="part">Findings</p>
