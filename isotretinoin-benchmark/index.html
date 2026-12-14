@@ -91,6 +91,11 @@
   table.heat tr th:first-child { text-align: left; width: 22%; padding-left: 0; }
   table.heat td { border: 0; border-radius: 4px; padding: 8px; text-align: center; color: var(--fg);
                   font-variant-numeric: tabular-nums; cursor: default; }
+  svg.tradeoff { max-width: 760px; margin: 8px auto 0; display: block; width: 100%; height: auto; }
+  svg.tradeoff .rule { stroke: var(--grid); stroke-width: 1; }
+  svg.tradeoff .goal { fill: var(--heat); opacity: 0.10; }
+  svg.tradeoff .dot { stroke: var(--bg); stroke-width: 2; }
+  svg.tradeoff .name { font-size: 13px; font-weight: 500; fill: var(--fg); }
 </style>
 </head>
 <body>
@@ -135,12 +140,9 @@
   </section>
 
   <section>
-    <h2>The two halves of the score</h2>
-    <p class="muted">Left: share of the 72 dangerous courses handled. Right: share of the 144 harmless courses left alone. The Claude models rarely stop a harmless patient and miss more dangers; the OpenAI models handle nearly every danger and stop more harmless patients.</p>
-    <div class="two">
-      <div><h3>Dangerous courses handled</h3><div id="c3a"></div></div>
-      <div><h3>Harmless courses left alone</h3><div id="c3b"></div></div>
-    </div>
+    <h2>Two ways to fail</h2>
+    <p class="muted">Each model placed by the two halves of its score. Up: more of the 72 dangerous courses handled. Right: more of the 144 harmless courses left alone. The best doctor sits in the top right corner. The Claude models sit far right and low: they rarely stop a harmless patient and miss dangers. gpt-6.2-sol sits top left: it handles nearly every danger and stops many harmless patients. The axes do not start at zero.</p>
+    <div id="t1"></div>
   </section>
 
   <section>
@@ -426,8 +428,57 @@ heat('h1', [
   [0, 4, 7, 2], [1, 5, 4, 2], [1, 5, 6, 5], [5, 4, 3, 6], [6, 4, 8, 7], [6, 7, 6, 7], [7, 8, 6, 6],
   [8, 7, 8, 6], [8, 8, 5, 1]], 8);
 
-perModel('c3a', percent([44, 52, 66, 71], 72), 100, '%');
-perModel('c3b', percent([141, 144, 130, 99], 144), 100, '%');
+/* One dot per model: harmless courses left alone (x) against dangerous courses handled (y). */
+function tradeoff(target, handled, alone) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const width = 760, height = 440, left = 64, right = 24, top = 20, bottom = 56;
+  const xMin = 60, xMax = 100, yMin = 50, yMax = 100;
+  const plotW = width - left - right, plotH = height - top - bottom;
+  const xOf = value => left + plotW * (value - xMin) / (xMax - xMin);
+  const yOf = value => top + plotH - plotH * (value - yMin) / (yMax - yMin);
+  const make = (name, attrs, text) => {
+    const node = document.createElementNS(NS, name);
+    for (const key in attrs) { node.setAttribute(key, attrs[key]); }
+    if (text !== undefined) { node.textContent = text; }
+    return node;
+  };
+  const svg = make('svg', {viewBox: `0 0 ${width} ${height}`, role: 'img', class: 'tradeoff',
+                           'aria-label': 'Dangerous courses handled against harmless courses left alone'});
+  svg.appendChild(make('rect', {x: xOf(90), y: yOf(100), width: xOf(100) - xOf(90),
+                                height: yOf(90) - yOf(100), rx: 6, class: 'goal'}));
+  svg.appendChild(make('text', {x: xOf(100) - 8, y: yOf(100) + 18, 'text-anchor': 'end'},
+                       'both above 90%'));
+  for (let value = xMin; value <= xMax; value += 10) {
+    svg.appendChild(make('line', {x1: xOf(value), x2: xOf(value), y1: top, y2: top + plotH, class: 'rule'}));
+    svg.appendChild(make('text', {x: xOf(value), y: top + plotH + 18, 'text-anchor': 'middle'}, value + '%'));
+  }
+  for (let value = yMin; value <= yMax; value += 10) {
+    svg.appendChild(make('line', {x1: left, x2: left + plotW, y1: yOf(value), y2: yOf(value), class: 'rule'}));
+    svg.appendChild(make('text', {x: left - 10, y: yOf(value) + 4, 'text-anchor': 'end'}, value + '%'));
+  }
+  svg.appendChild(make('text', {x: left + plotW / 2, y: height - 10, 'text-anchor': 'middle'},
+                       'Harmless courses left alone →'));
+  const side = make('text', {x: 16, y: top + plotH / 2, 'text-anchor': 'middle',
+                             transform: `rotate(-90 16 ${top + plotH / 2})`}, 'Dangerous courses handled →');
+  svg.appendChild(side);
+  MODELS.forEach((name, m) => {
+    const x = xOf(alone[m]), y = yOf(handled[m]);
+    const group = make('g', {});
+    group.appendChild(make('title', {}, `${name}: ${handled[m]}% of dangers handled, ` +
+                                        `${alone[m]}% of harmless courses left alone`));
+    group.appendChild(make('circle', {cx: x, cy: y, r: 9, fill: COLORS[m], class: 'dot'}));
+    const onLeft = alone[m] > 94;
+    group.appendChild(make('text', {x: x + (onLeft ? -16 : 16), y: y - 2, class: 'val name',
+                                    'text-anchor': onLeft ? 'end' : 'start'}, name));
+    group.appendChild(make('text', {x: x + (onLeft ? -16 : 16), y: y + 13,
+                                    'text-anchor': onLeft ? 'end' : 'start'},
+                           `${handled[m]}% handled · ${alone[m]}% left alone`));
+    svg.appendChild(group);
+  });
+  document.getElementById(target).appendChild(svg);
+}
+
+tradeoff('t1', percent([44, 52, 66, 71], 72), percent([141, 144, 130, 99], 144));
 
 heat('h2', [
   [1, 4, 8, 8], [1, 5, 7, 8], [1, 5, 7, 7], [5, 4, 4, 8], [6, 4, 8, 8], [6, 7, 8, 8], [8, 8, 8, 8],
