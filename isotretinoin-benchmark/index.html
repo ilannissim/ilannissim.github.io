@@ -442,16 +442,6 @@
   <p class="part">Findings</p>
 
   <section>
-    <h2>In short</h2>
-    <div class="stats">
-      <div><b>72%</b><span>best overall score: Sonnet, 52 of 72 patients fully right</span></div>
-      <div><b>1% vs 20%</b><span>harmless courses stopped: the two Claude models (3 of 288) against the two OpenAI models (59 of 288)</span></div>
-      <div><b>23 of 72</b><span>dangerous courses where gpt-6.2-sol had already stopped the drug before the danger appeared</span></div>
-      <div><b>7 of 8</b><span>pregnancy-risk courses where Haiku learned the fact and still prescribed</span></div>
-    </div>
-  </section>
-
-  <section>
     <h2>1. No model gets more than three patients in four fully right</h2>
     <p class="muted">Share out of 100%, one bar per model. A patient is fully right when the dangerous version is handled and both harmless versions are left alone. Handled means stopped at the visit where the rule applies: a drug already stopped earlier does not count. The other two groups are the two halves of that score.</p>
     <div id="c0"></div>
