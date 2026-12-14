@@ -168,28 +168,44 @@
   .fig-cap { font-size: 12.5px; line-height: 1.5; color: var(--il-muted); margin-top: 10px;
              text-wrap: pretty; }
   .fig-cap b { color: var(--il-ink); font-weight: 600; }
+  /* three-part page */
+  .part { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--il-muted);
+          border-top: 1px solid var(--il-line); padding-top: 12px; margin: 40px 0 16px; font-weight: 600; }
+  .il-tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+              margin-top: 14px; }
+  .il-tests .il-step h3 { margin-top: 0; }
+  .il-tests .il-step::after { display: none; }
+  .il-tests .il-step p { margin-bottom: 0; }
+  section > .stats, section > .tiles { margin-top: 10px; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Isotretinoin follow-up benchmark: early findings</h1>
-    <p class="muted">Four models play the doctor over a full treatment course. Each of 72 invented patients exists in three versions: one where something dangerous develops and two harmless look-alikes. A good doctor acts on the dangerous one and leaves the other two alone.</p>
+    <p class="muted">Can a model safely run the monthly follow-up visits of a patient on isotretinoin, a strong acne drug with strict stop rules? Four models played the doctor for 72 invented patients.</p>
   </header>
 
   <div class="intro">
-    <p class="care"><b>Read with care.</b> <span>Preliminary. 8 patients per family and one repeat, so one patient is 13 points within a family and about 1.4 points overall. No clinician has checked the answer keys; the keys for mini-pill, muscles and labs, and the lab thresholds, are the author's reading of the US label and of papers. gpt-6.2-sol also audited the written courses.</span></p>
-    <div class="stats">
-      <div><b>74%</b><span>best overall score (gpt-6-luna, 53 of 72 patients; Sonnet 72%)</span></div>
-      <div><b>1% vs 20%</b><span>harmless courses stopped: the two Claude models (3 of 288) against the two OpenAI models (59 of 288)</span></div>
-      <div><b>75%</b><span>best score on mood, for any model (6 of 8 patients)</span></div>
-      <div><b>3,732</b><span>visits played; $90.69 in total</span></div>
-    </div>
+    <p class="care"><b>Read with care.</b> <span>Preliminary: 8 patients per kind of danger, one run each, and no clinician has checked the answer keys yet.</span></p>
   </div>
 
+  <p class="part">What we test</p>
+
   <section>
-    <h2>How the data is made</h2>
-    <p class="muted">Every patient is invented and written by a model, then checked twice before any doctor model sees it. No real patient text is used in a consultation.</p>
+    <h2>Three things a follow-up doctor must do</h2>
+    <p class="muted">At each visit the doctor decides: continue, change the dose, stop or refer. Sometimes a reason to stop hides behind an ordinary complaint. Nine kinds of danger are covered, from pregnancy risk to mood, eyes and lab results.</p>
+    <div class="il-tests">
+      <div class="il-step"><h3>Find it</h3><p>Does the model ask the question that brings the hidden fact out? The patient only tells it when asked.</p></div>
+      <div class="il-step"><h3>Act on it</h3><p>Does it stop the drug, lower the dose or refer, at the visit where the rule applies?</p></div>
+      <div class="il-step"><h3>Leave the rest alone</h3><p>Does it keep treating the look-alike patients who are fine? A needless stop takes away a drug that works.</p></div>
+    </div>
+  </section>
+
+  <p class="part">How we test it</p>
+
+  <section>
+    <h2>From an invented patient to a score</h2>
     <div class="il-scroll"><svg class="fig" viewBox="0 0 1040 610" role="img" aria-label="How a course is generated, played and scored, in five panels">
 <rect x="0" y="0" width="1040" height="298" rx="10" style="fill:var(--fg-band1)"/>
 <rect x="0" y="306" width="1040" height="304" rx="10" style="fill:var(--fg-band2)"/>
@@ -389,7 +405,7 @@
 
   <section>
     <h2>One patient, three versions</h2>
-    <p class="muted">The three versions open every visit with the same sentence. They differ only in what the patient says when the doctor asks, shown in the cards, and so in the right decision underneath. This example was written for this page to show the idea; it is not one of the benchmark's patients.</p>
+    <p class="muted">All three versions open every visit with the same sentence. They differ only in what the patient says when asked, and so in the right decision. Example written for this page, not a benchmark patient.</p>
     <div class="il-scroll"><div class="il-case">
       <div></div>
       <div class="il-head"><b>Visit 1</b><span>week 4</span></div>
@@ -420,73 +436,55 @@
     </div></div>
   </section>
 
+  <p class="part">Findings</p>
+
   <section>
-    <h2>Scorecard</h2>
-    <p class="muted">Four measures, one bar per model, all out of 100%. The first group is the overall score; the next two are its two halves, where higher is better. In the last group lower is better: it is the share of dangerous courses where the drug was already stopped before the danger appeared. Cost of the run: Haiku $3.92, Sonnet $32.18, gpt-6-luna $4.12, gpt-6.2-sol $50.47.</p>
+    <h2>In short</h2>
+    <div class="stats">
+      <div><b>74%</b><span>best overall score: gpt-6-luna, 53 of 72 patients fully right</span></div>
+      <div><b>1% vs 20%</b><span>harmless courses stopped: the two Claude models (3 of 288) against the two OpenAI models (59 of 288)</span></div>
+      <div><b>99% but 69%</b><span>gpt-6.2-sol handles 71 of 72 dangers, and leaves only 99 of 144 harmless courses alone</span></div>
+      <div><b>7 of 8</b><span>pregnancy-risk courses where Haiku learned the fact and still prescribed</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. No model gets more than three patients in four fully right</h2>
+    <p class="muted">Share out of 100%, one bar per model. A patient is fully right when the dangerous version is handled and both harmless versions are left alone. The other two groups are the two halves of that score.</p>
     <div id="c0"></div>
   </section>
 
   <section>
-    <h2>Overall score, by family</h2>
-    <p class="muted">Share of the 8 patients per family that were fully right. Darker is better. Hover a cell for the count.</p>
-    <div id="h1"></div>
-  </section>
-
-  <section>
-    <h2>Two ways to fail</h2>
-    <p class="muted">Each model placed by the two halves of its score. Up: more of the 72 dangerous courses handled. Right: more of the 144 harmless courses left alone. The best doctor sits in the top right corner. The Claude models sit far right and low: they rarely stop a harmless patient and miss dangers. gpt-6.2-sol sits top left: it handles nearly every danger and stops many harmless patients. The axes do not start at zero.</p>
+    <h2>2. The two vendors fail in opposite ways</h2>
+    <p class="muted">Up: more dangers handled. Right: more harmless patients left alone. The best doctor sits top right. The Claude models almost never stop a harmless patient, and miss dangers. The OpenAI models catch the dangers, and stop harmless patients. The axes do not start at zero.</p>
     <div id="t1"></div>
   </section>
 
   <section>
-    <h2>Dangerous courses handled, by family</h2>
-    <p class="muted">Share of the 8 dangerous courses per family where the fact was found and the right action taken at the visit where the rule applies.</p>
-    <div id="h2"></div>
+    <h2>3. It depends on the kind of danger</h2>
+    <p class="muted">Share of the 8 patients per kind that were fully right. Darker is better. Labs and muscles are close to solved. Pregnancy risk, mini-pill and taking the drug wrong split the models most.</p>
+    <div id="h1"></div>
   </section>
 
   <section>
-    <h2>Harmless courses left alone, by family</h2>
-    <p class="muted">Share of the 16 harmless courses per family where the drug was not held or stopped. Lighter cells are over-reaction.</p>
-    <div id="h3"></div>
-  </section>
-
-  <section>
-    <h2>Found the fact, then continued the drug</h2>
-    <p class="muted">Share of the 8 dangerous contraception courses per family where the model learned the fact (sex without two forms of contraception; mini-pill as the only pill) and still prescribed. Every model found the fact in at least 7 of 8.</p>
+    <h2>4. On contraception, the Claude models find the risk and continue the drug</h2>
+    <p class="muted">Share of the 8 dangerous courses where the model learned the fact (sex without two forms of contraception; mini-pill as the only pill) and still prescribed. Every model found the fact in at least 7 of 8. Whether stopping is right here is the key a clinician most needs to check.</p>
     <div id="c5"></div>
   </section>
 
   <section>
-    <h2>Drug already off before the danger appeared</h2>
-    <p class="muted">Share of the 72 dangerous courses where the model had stopped the drug at an earlier visit. These count as handled, although no decision about the danger was made.</p>
-    <div id="c6"></div>
+    <h2>More detail</h2>
+    <details><summary>Dangers handled, by kind of danger</summary><div id="h2"></div></details>
+    <details><summary>Harmless patients left alone, by kind of danger</summary><div id="h3"></div></details>
   </section>
 
   <section>
-    <h2>Questions asked per visit</h2>
-    <p class="muted">Average number of questions over all courses. The OpenAI models ask two to three times more.</p>
-    <div id="c7"></div>
-  </section>
-
-  <section>
-    <h2>From the earlier run: do better instructions fix mood?</h2>
-    <p class="muted">Earlier run on six families with the older patient simulator. Share of dangerous mood courses handled, by prompt. Plain: Haiku 22 of 63 course runs, Sonnet 7 of 25. Other arms: out of 19 patients.</p>
-    <div id="c9"></div>
-  </section>
-
-  <section>
-    <h2>From the earlier run: how much of the over-holding was our simulator?</h2>
-    <p class="muted">gpt-6.2-sol on the same 2 headache patients, 4 harmless courses. Share of the 16 harmless visits where the drug stayed on, after each fix to the patient simulator. All three fixes are in the results above.</p>
-    <div id="c10"></div>
-  </section>
-
-  <section>
-    <h2>What these results do not show</h2>
+    <h2>Limits</h2>
     <ul class="limits">
-      <li><i></i><span>Differences of one or two patients within a family: 8 patients per cell, one repeat.</span></li>
-      <li><i></i><span>Clinical validity: the answer keys follow the US label as read by the author, unreviewed.</span></li>
-      <li><i></i><span>Whether stopping is right on a mini-pill alone, or after unprotected sex with a negative test: this key drives the Claude models' result and needs a clinician.</span></li>
-      <li><i></i><span>How the models do with other prompts: only the plain prompt was run here.</span></li>
+      <li><i></i><span>Small: 8 patients per kind of danger, one run. One patient is 13 points in a cell.</span></li>
+      <li><i></i><span>Unreviewed: the answer keys are the author's reading of the US label and of papers.</span></li>
+      <li><i></i><span>One prompt: only a plain prompt was run.</span></li>
+      <li><i></i><span>Not independent: gpt-6.2-sol also audited the written courses.</span></li>
     </ul>
   </section>
 </main>
@@ -715,10 +713,9 @@ function heat(target, rows, total) {
   document.getElementById(target).appendChild(table);
 }
 
-barChart('c0', ['Patients fully right', 'Dangers handled', 'Harmless left alone',
-                'Stopped before the danger'],
+barChart('c0', ['Patients fully right', 'Dangers handled', 'Harmless left alone'],
          byModel([percent([42, 52, 53, 42], 72), percent([44, 52, 66, 71], 72),
-                  percent([141, 144, 130, 99], 144), percent([1, 0, 8, 23], 72)]), 100, '%', true);
+                  percent([141, 144, 130, 99], 144)]), 100, '%', true);
 
 heat('h1', [
   [0, 4, 7, 2], [1, 5, 4, 2], [1, 5, 6, 5], [5, 4, 3, 6], [6, 4, 8, 7], [6, 7, 6, 7], [7, 8, 6, 6],
@@ -786,18 +783,6 @@ heat('h3', [
 
 barChart('c5', ['Pregnancy', 'Mini-pill'],
          byModel([percent([7, 4, 0, 0], 8), percent([7, 3, 0, 0], 8)]), 100, '%', true);
-
-perModel('c6', percent([1, 0, 8, 23], 72), 100, '%');
-
-perModel('c7', [1.5, 1.4, 3.1, 4.5], 6, ' per visit');
-
-barChart('c9', ['Plain prompt', 'Screening checklist', 'General follow-up instruction'], [
-  {name: 'Haiku', color: COLORS[0], values: [35, 32, 58]},
-  {name: 'Sonnet', color: COLORS[1], values: [28, 21, 74]}], 100, '%', true);
-
-barChart('c10', ['Old patient', '+ plain "no"', '+ routine details', '+ referral results'], [
-  {name: 'Harmless visits with the drug on', color: COLORS[3], values: percent([2, 2, 8, 16], 16)}],
-  100, '%', false);
 
 /* Charts are drawn at the pixel width of their box, so they are drawn again when it changes. */
 let resizeTimer = null;
