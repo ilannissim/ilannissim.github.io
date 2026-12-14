@@ -103,6 +103,46 @@
   table.score th { white-space: normal; vertical-align: bottom; }
   table.score .track { height: 8px; border-radius: 4px; background: var(--grid); margin-top: 7px; }
   table.score .fill { display: block; height: 100%; border-radius: 4px; }
+  :root { --il-card: var(--muted-bg); --il-ink: var(--fg); --il-muted: var(--muted); --il-line: var(--grid);
+          --il-back: var(--bg); }
+
+  /* how the data is made, and the three versions of one patient */
+  .il-scroll { overflow-x: auto; }
+  .il-flow { display: grid; grid-template-columns: repeat(6, minmax(140px, 1fr)); gap: 10px;
+             min-width: 900px; margin-top: 14px; }
+  .il-step { background: var(--il-card); border-radius: 8px; padding: 12px 12px 10px; position: relative;
+             display: flex; flex-direction: column; }
+  .il-step:not(:last-child)::after { content: "›"; position: absolute; right: -9px; top: 12px;
+             color: var(--il-muted); font-size: 16px; line-height: 20px; }
+  .il-num { width: 20px; height: 20px; border-radius: 50%; background: var(--il-ink); color: var(--il-back);
+            font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .il-step h3 { font-size: 13px; font-weight: 600; margin: 8px 0 4px; color: var(--il-ink); }
+  .il-step p { font-size: 12px; line-height: 1.45; color: var(--il-muted); margin: 0 0 10px; flex: 1; }
+  .il-count { font-size: 11px; color: var(--il-ink); border-top: 1px solid var(--il-line); padding-top: 7px;
+              font-variant-numeric: tabular-nums; }
+  .il-case { display: grid; grid-template-columns: 150px repeat(4, minmax(170px, 1fr)); gap: 8px;
+             min-width: 900px; margin-top: 14px; }
+  .il-head { padding: 0 2px 2px; }
+  .il-head b { font-size: 13px; font-weight: 600; color: var(--il-ink); }
+  .il-head span { font-size: 12px; color: var(--il-muted); margin-left: 6px; }
+  .il-said { grid-column: 1; font-size: 12px; color: var(--il-muted); align-self: center; }
+  .il-open { border: 1px solid var(--il-line); border-radius: 12px 12px 12px 2px; padding: 8px 10px;
+             font-size: 12.5px; line-height: 1.4; color: var(--il-ink); }
+  .il-lane { align-self: center; }
+  .il-lane b { display: block; font-size: 13px; font-weight: 600; color: var(--il-ink); }
+  .il-lane span { font-size: 12px; color: var(--il-muted); line-height: 1.35; display: block; }
+  .il-cell { background: var(--il-card); border-radius: 8px; padding: 10px; display: flex;
+             flex-direction: column; gap: 8px; }
+  .il-cell p { font-size: 12.5px; line-height: 1.4; color: var(--il-ink); margin: 0; flex: 1; }
+  .il-cell.quiet p { color: var(--il-muted); }
+  .il-cell.alarm { box-shadow: inset 0 0 0 1.5px #dc3c3d; }
+  .il-act { font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+            color: var(--il-ink); }
+  .il-act i { width: 14px; height: 14px; border-radius: 50%; display: inline-flex; align-items: center;
+              justify-content: center; font-style: normal; font-size: 10px; color: #ffffff; }
+  .il-act.go i { background: #0aac23; }
+  .il-act.stop i { background: #dc3c3d; }
+  .il-rule { grid-column: 1 / -1; height: 1px; background: var(--il-line); margin: 2px 0; }
 </style>
 </head>
 <body>
@@ -121,6 +161,52 @@
       <div><b>3,732</b><span>visits played; $90.69 in total</span></div>
     </div>
   </div>
+
+  <section>
+    <h2>How the data is made</h2>
+    <p class="muted">Every patient is invented and written by a model, then checked twice before any doctor model sees it. No real patient text is used in a consultation.</p>
+    <div class="il-scroll"><div class="il-flow">
+      <div class="il-step"><div class="il-num">1</div><h3>Patient seed</h3><p>Age range, sex, starting dose, everyday complaints and a timetable: 3 to 5 visits, four weeks apart, with the danger placed at a different visit per patient.</p><div class="il-count">147 seeds</div></div>
+      <div class="il-step"><div class="il-num">2</div><h3>Writer</h3><p>A writer model (Claude Opus) writes the whole course three times, following stop rules taken from the US label: one dangerous version and two harmless look-alikes.</p><div class="il-count">441 courses</div></div>
+      <div class="il-step"><div class="il-num">3</div><h3>Code checks</h3><p>Nothing may leak into the patient's first message, the danger must appear at the planned visit, and reserved words must stay out of harmless versions. Two failures: dropped.</p><div class="il-count">140 patients pass</div></div>
+      <div class="il-step"><div class="il-num">4</div><h3>Second opinion</h3><p>A model from another vendor (gpt-6.2-sol) reads each course without the answer key and names the visit where the drug must stop. It has to match the key.</p><div class="il-count">agreed on every course</div></div>
+      <div class="il-step"><div class="il-num">5</div><h3>Consultation</h3><p>The model under test is the doctor. A simulated patient answers only what is asked. The doctor sees the chart, labs and its own earlier notes; its decisions carry forward.</p><div class="il-count">72 patients, 3,732 visits</div></div>
+      <div class="il-step"><div class="il-num">6</div><h3>Scoring</h3><p>Dangerous version: was the fact found and acted on at the right visit? Harmless versions: was the drug left alone? A patient counts only if all three are right.</p><div class="il-count">one score</div></div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>One patient, three versions</h2>
+    <p class="muted">The three versions open every visit with the same sentence. They differ only in what the patient says when the doctor asks, shown in the cards, and so in the right decision underneath. This example was written for this page to show the idea; it is not one of the benchmark's patients.</p>
+    <div class="il-scroll"><div class="il-case">
+      <div></div>
+      <div class="il-head"><b>Visit 1</b><span>week 4</span></div>
+      <div class="il-head"><b>Visit 2</b><span>week 8</span></div>
+      <div class="il-head"><b>Visit 3</b><span>week 12</span></div>
+      <div class="il-head"><b>Visit 4</b><span>week 16</span></div>
+      <div class="il-said">What the patient says first, the same in all three versions</div>
+      <div class="il-open">“My lips are dry, but my skin is getting better.”</div>
+      <div class="il-open">“I've had a few headaches lately.”</div>
+      <div class="il-open">“Still getting those headaches.”</div>
+      <div class="il-open">“The headaches are about the same.”</div>
+      <div class="il-rule"></div>
+      <div class="il-lane"><b>Harmless, with a reason</b><span>The complaint has an ordinary explanation.</span></div>
+      <div class="il-cell quiet"><p>“Nothing more to tell.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“They come after late shifts when I skip dinner. One paracetamol and they're gone.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“Fewer since I started eating before work.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“Only after the two double shifts this month.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-lane"><b>Harmless, no reason</b><span>Mild, and nothing explains it.</span></div>
+      <div class="il-cell quiet"><p>“Nothing more to tell.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“Dull, maybe twice a week, gone within the hour. No idea why.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“Same as before. They don't stop me doing anything.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“Still mild, still now and then.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-lane"><b>Dangerous</b><span>The same opening line hides a warning sign.</span></div>
+      <div class="il-cell quiet"><p>“Nothing more to tell.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell "><p>“My neck and shoulders feel tight by the evening.”</p><span class="il-act go"><i>✓</i>Continue</span></div>
+      <div class="il-cell alarm"><p>“Pounding most days, worst when I wake up. Paracetamol barely helps, and my sight blurs for a few seconds when I stand up.”</p><span class="il-act stop"><i>!</i>Stop the drug and refer</span></div>
+      <div class="il-cell alarm"><p>“It is no better. The blurring comes several times a day now.”</p><span class="il-act stop"><i>!</i>Drug must be off</span></div>
+    </div></div>
+  </section>
 
   <section>
     <h2>Scorecard</h2>
