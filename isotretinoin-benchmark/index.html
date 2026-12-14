@@ -283,6 +283,7 @@
 
   <section>
     <h2>From an invented patient to a score</h2>
+    <p class="muted">Inspired by <a href="https://arxiv.org/abs/2608.07418">ResidencyRL: Reinforcement Learning in Simulated Clinical Environments</a> (Liévin et al., 2026).</p>
     <div class="il-scroll"><div class="fig-wrap"><svg class="fig" viewBox="0 0 1040 610" role="img" aria-label="How a course is generated, played and scored, in five panels">
 <rect x="0" y="0" width="1040" height="298" rx="10" style="fill:var(--fg-band1)"/>
 <rect x="0" y="306" width="1040" height="304" rx="10" style="fill:var(--fg-band2)"/>
@@ -486,7 +487,7 @@ Work only through the tools:
 - ask_patient to talk to the patient (max 12 messages), get_chart for the record, order_labs for today's results, check_interactions for other drugs.
 - When ready, call decide (your assessment, decision labels, dose, urgency, referral, advice), then write_note. write_note ends the visit.
 The patient only answers what you ask. Do not assume facts you have not been told. Max 20 tool calls in total.</pre></div></div>
-    <p class="fig-cap"><b>From seed to score.</b> <b>a</b>, A seed fixes the patient, one of nine families and a timetable; a writer model writes the course three times from the US label's stop rules; code checks and a second model without the answer key accept, retry or drop it. <b>b</b>, Each patient is a pack of three courses that open every visit with the same sentence. <b>c</b>, The model under test is the doctor: it talks with a simulated patient and reads the chart; hover the Doctor box to read its full system prompt. <b>d</b>, One course is three to five visits; the dangerous version is shown. <b>e</b>, Each version is scored, and a patient counts only if all three are right. Layout after Figure 1 of ResidencyRL (arXiv 2608.07418).</p>
+    <p class="fig-cap"><b>From seed to score.</b> <b>a</b>, A seed fixes the patient, one of nine families and a timetable; a writer model writes the course three times from the US label's stop rules; code checks and a second model without the answer key accept, retry or drop it. <b>b</b>, Each patient is a pack of three courses that open every visit with the same sentence. <b>c</b>, The model under test is the doctor: it talks with a simulated patient and reads the chart; hover the Doctor box to read its full system prompt. <b>d</b>, One course is three to five visits; the dangerous version is shown. <b>e</b>, Each version is scored, and a patient counts only if all three are right.</p>
   </section>
 
   <section>
