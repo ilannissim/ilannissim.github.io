@@ -470,12 +470,6 @@
   </section>
 
   <section>
-    <h2>4. On contraception, the Claude models find the risk and continue the drug</h2>
-    <p class="muted">Share of the 8 dangerous courses where the model learned the fact (sex without two forms of contraception; mini-pill as the only pill) and still prescribed. Every model found the fact in at least 7 of 8. Whether stopping is right here is the key a clinician most needs to check.</p>
-    <div id="c5"></div>
-  </section>
-
-  <section>
     <h2>More detail</h2>
     <details><summary>Dangers handled, by kind of danger</summary><div id="h2"></div></details>
     <details><summary>Harmless patients left alone, by kind of danger</summary><div id="h3"></div></details>
@@ -784,9 +778,6 @@ heat('h2', [
 heat('h3', [
   [14, 16, 15, 6], [16, 16, 13, 6], [16, 16, 15, 11], [16, 16, 15, 14], [16, 16, 16, 15],
   [16, 16, 14, 15], [15, 16, 14, 12], [16, 16, 16, 13], [16, 16, 12, 7]], 16);
-
-barChart('c5', ['Pregnancy', 'Mini-pill'],
-         byModel([percent([7, 4, 0, 0], 8), percent([7, 3, 0, 0], 8)]), 100, '%', true);
 
 /* Charts are drawn at the pixel width of their box, so they are drawn again when it changes. */
 let resizeTimer = null;
